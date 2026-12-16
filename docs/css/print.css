@@ -1,0 +1,73 @@
+/* Glass Box – print and PDF (A4)
+   Loaded with media="print". Goals:
+   - always light: black text on white paper, whatever the screen mode;
+   - only the content: no navigation, buttons or animation;
+   - chapters start on a new page, blocks are never split across pages. */
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm;
+}
+
+:root, :root[data-theme] { color-scheme: light; }
+
+body {
+  font-size: 11pt;
+  line-height: 1.5;
+  background: #fff;
+  color: #000;
+  display: block;
+}
+
+.wrap { width: auto; max-width: none; margin: 0; }
+
+h1 { font-size: 24pt; margin-bottom: 4mm; }
+h2 { font-size: 15pt; margin: 7mm 0 2mm; }
+h3 { font-size: 12pt; margin: 5mm 0 1mm; }
+.lead, .manifesto p { font-size: 12pt; }
+.hero { padding: 0; }
+.float svg { width: 30mm; height: 30mm; }
+
+/* hide everything that only makes sense on screen */
+.skip-link, .site-nav, .tools, .page-tools, .theme-toggle,
+.site-footer nav, .float::after { display: none !important; }
+
+.site-header { border: 0; }
+.site-header .wrap { padding: 0 0 6mm; }
+.brand { min-height: 0; }
+
+.float svg { animation: none; filter: none; }
+.print-only { display: block; }
+
+/* links: dark, and external targets written out */
+a { color: #000; }
+main a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: .85em; color: #444; word-break: break-all;
+}
+
+/* headings stay with what follows; nothing is split */
+h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+p, li, blockquote { orphans: 3; widows: 3; }
+.block, .card, .callout, .share, ul, figure, img, svg {
+  break-inside: avoid; page-break-inside: avoid;
+}
+
+/* chapters (PDF book and long pages): each starts on a new page */
+.chapter { break-before: page; page-break-before: always; }
+.cover   { break-after: page;  page-break-after: always; }
+
+.levels { grid-template-columns: repeat(3, 1fr); }
+.card, .callout { background: #fff; border-color: #999; }
+.badge { color: #000; }
+.placeholder { background: none; border-bottom: 1px dashed #000; }
+
+.site-footer { margin-top: 8mm; border-top: 1px solid #999; color: #333; font-size: 9pt; }
+
+/* PDF cover page (tools/make-pdf.mjs) */
+.cover { text-align: center; padding-top: 15mm; }
+.cover .lead, .cover ol, .cover h2 { text-align: start; }
+.cover .float svg { width: 38mm; height: 38mm; color: #0b6575; }
+.cover .share { justify-content: center; margin-top: 8mm; }
+.cover .qr { width: 32mm; height: 32mm; }
+.cover a::after { content: none !important; }

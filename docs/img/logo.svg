@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Glass Box logo (sprite). Use: <svg><use href="img/logo.svg#glassbox"/></svg>
+    All colour is currentColor, so the logo follows the CSS `color`
+    of the <use> element and thereby light and dark mode.
+  -->
+  <symbol id="glassbox" viewBox="0 0 64 64">
+    <!-- back edges: visible, because the box is made of glass -->
+    <path d="M38.2 36.1V6M38.2 36.1 8.7 44.1M38.2 36.1 55.3 50" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-opacity=".4" stroke-linecap="round"/>
+    <!-- the core: what is inside can be seen -->
+    <circle cx="41" cy="36" r="9" fill="currentColor" fill-opacity=".14"/>
+    <circle cx="41" cy="36" r="4.5" fill="currentColor"/>
+    <!-- glass faces: top, left, front -->
+    <path d="M8.7 14 38.2 6 55.3 19.9 25.8 27.9Z" fill="currentColor" fill-opacity=".26"/>
+    <path d="M8.7 14 25.8 27.9V58L8.7 44.1Z" fill="currentColor" fill-opacity=".15"/>
+    <path d="M25.8 27.9 55.3 19.9V50L25.8 58Z" fill="currentColor" fill-opacity=".07"/>
+    <!-- front edges -->
+    <path d="M38.2 6 55.3 19.9V50L25.8 58 8.7 44.1V14ZM8.7 14 25.8 27.9 55.3 19.9M25.8 27.9V58"
+          fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- glint -->
+    <path d="M12.6 23v12" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>

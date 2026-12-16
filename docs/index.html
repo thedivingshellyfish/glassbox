@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Box · No double black box</title>
+  <meta name="description" content="Open criteria and a manifesto for software built with generative AI: open, traceable, for the common good.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1518" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://thedivingshellyfish.github.io/glassbox/">
+  <link rel="alternate" hreflang="en" href="https://thedivingshellyfish.github.io/glassbox/">
+  <link rel="alternate" hreflang="de" href="https://thedivingshellyfish.github.io/glassbox/de/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Glass Box">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/theme.js"></script>
+  <script src="js/print.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Glass Box – home">
+        <svg aria-hidden="true" focusable="false"><use href="img/logo.svg#glassbox"></use></svg>
+        <span>Glass Box</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="criteria.html">Criteria</a></li>
+          <li><a href="manifesto.html">Manifesto</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <a class="lang" href="de/index.html" hreflang="de" lang="de">Deutsch</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="icon" aria-hidden="true"></span>Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="hero pdf-skip" aria-labelledby="title">
+        <div class="float"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="img/logo.svg#glassbox"></use></svg></div>
+        <h1 id="title">Glass Box</h1>
+        <p class="tagline">No double black box.</p>
+        <p class="draft">Draft 0.1 · open for discussion</p>
+        <p class="lead">An open set of criteria for software that is built with generative AI,
+        and a manifesto on why such software should be open, traceable and serve the common good.</p>
+      </section>
+
+      <h2>The argument</h2>
+      <p>AI is already a black box. If the code that is created with it is proprietary as well,
+      the result is a <strong>double black box</strong>: nobody can trace what the code does or how it works.
+      That is an open door for security holes, hacks and data misuse.</p>
+      <p>The answer is a glass box: the code is open, its history is public,
+      and the use of AI is disclosed.</p>
+      <div class="callout">
+        <p>Open code makes an audit possible. It does not guarantee one.
+        That is why the criteria also ask how a project is checked.</p>
+      </div>
+
+      <h2>Three levels</h2>
+      <ul class="levels">
+        <li class="card">
+          <span class="badge">Maxim</span>
+          <h3>The basic stance</h3>
+          <p>Accountability, open source, a public repository with disclosed AI use,
+          free licences, no paywall, no data trading.</p>
+        </li>
+        <li class="card">
+          <span class="badge">Plus</span>
+          <h3>Privacy first</h3>
+          <p>The software sends nothing over the network, or it explains exactly what, where and why.</p>
+        </li>
+        <li class="card">
+          <span class="badge">Excellent</span>
+          <h3>Identifiable and citable</h3>
+          <p>ORCID for the people responsible, Zenodo DOIs for releases.</p>
+        </li>
+      </ul>
+      <p><a href="criteria.html">Read all eight criteria</a></p>
+
+      <h2>Why this exists</h2>
+      <p>A personal text about learning to code in dialogue with AI, about open source as culture,
+      and about using these systems in the spirit of the commons.</p>
+      <p><a href="manifesto.html">Read the manifesto</a></p>
+
+      <section class="pdf-skip" aria-labelledby="share">
+        <h2 id="share">Share and save</h2>
+        <div class="share">
+          <img class="qr" src="img/qr-en.svg" width="160" height="160"
+               alt="QR code that opens thedivingshellyfish.github.io/glassbox">
+          <ul>
+            <li>Scan the code to open this site on another device.</li>
+            <li><a href="pdf/glassbox-en.pdf" type="application/pdf">Download all chapters as PDF (A4)</a>,
+            to read offline or to print.</li>
+            <li>On your phone, choose <strong>“Add to Home Screen”</strong> in the browser menu
+            to keep Glass Box as an app.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h2>This site follows its own rules</h2>
+      <p>No tracking, no cookies, no external resources, one small script for light and dark mode.
+      The <a href="https://github.com/thedivingshellyfish/glassbox">source code</a> is public, and
+      <a href="ai-disclosure.html">how this site was made with AI</a> is disclosed.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="ai-disclosure.html">AI disclosure</a></li>
+          <li><a href="imprint.html">Imprint & privacy</a></li>
+          <li><a href="https://github.com/thedivingshellyfish/glassbox">Source code</a></li>
+        </ul>
+      </nav>
+      <p>Code: <a href="https://github.com/thedivingshellyfish/glassbox/blob/main/LICENSE">MIT</a> · Content: <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0 1.0</a> (public domain)</p>
+      <p class="page-tools">
+        <a class="pill" href="pdf/glassbox-en.pdf" type="application/pdf">PDF (A4)</a>
+        <button class="pill" id="print-button" type="button" hidden>Print this page</button>
+      </p>
+      <p>No tracking. No cookies. No external resources.</p>
+      <p class="print-only">Online: https://thedivingshellyfish.github.io/glassbox/</p>
+    </div>
+  </footer>
+</body>
+</html>

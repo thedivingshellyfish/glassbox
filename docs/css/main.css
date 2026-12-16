@@ -1,0 +1,206 @@
+/* Glass Box – main stylesheet
+   One file, no frameworks, no external resources.
+   Colours use light-dark(): light value first, dark value second.
+   The mode follows the system (prefers-color-scheme) unless the
+   toggle has set data-theme="light" | "dark" on <html>. */
+
+/* 1. Tokens ---------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  --bg:      light-dark(#fbfcfc, #0f1518);
+  --surface: light-dark(#eef4f5, #172126);
+  --text:    light-dark(#172024, #e4ecee);
+  --muted:   light-dark(#46565c, #a3b4b9);
+  --border:  light-dark(#cfdcdf, #2c3a40);
+  --accent:  light-dark(#0b6575, #6fd3e0);
+  --focus:   light-dark(#b3261e, #ffb4a8);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 42rem;
+  --radius: 0.75rem;
+  --space: clamp(1rem, 3vw, 1.5rem);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* 2. Base ------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 var(--font);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main { flex: 1; }
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li + li { margin-top: .4rem; }
+
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code { font-family: var(--mono); font-size: .9em; background: var(--surface);
+       padding: .1em .35em; border-radius: .3em; }
+
+/* 3. Layout ---------------------------------------------------------- */
+.wrap { width: min(100% - 2 * var(--space), var(--measure)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: .5rem; top: -3rem;
+  background: var(--accent); color: var(--bg);
+  padding: .5rem 1rem; border-radius: var(--radius); z-index: 10;
+}
+.skip-link:focus { top: .5rem; }
+
+/* 4. Header ---------------------------------------------------------- */
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .5rem 1.25rem; padding-block: .75rem;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-weight: 700; color: var(--text); text-decoration: none;
+  margin-inline-end: auto; min-height: 44px;
+}
+.brand svg { width: 2rem; height: 2rem; color: var(--accent); }
+
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+               list-style: none; margin: 0; padding: 0; }
+.site-nav li + li { margin-top: 0; }
+.site-nav a { display: inline-block; padding: .5rem 0; color: var(--text);
+              text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px;
+}
+
+.tools { display: flex; align-items: center; gap: .5rem; }
+.lang, .theme-toggle, .pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 44px; min-width: 44px; padding: 0 .75rem;
+  border: 1px solid var(--muted); border-radius: 999px;   /* >= 3:1, WCAG 1.4.11 */
+  background: transparent; color: var(--text);
+  font: inherit; font-size: .9rem; text-decoration: none; cursor: pointer;
+}
+.lang:hover, .theme-toggle:hover, .pill:hover { border-color: var(--accent); }
+.theme-toggle[hidden], .pill[hidden] { display: none; }
+/* icon: a half-filled circle, drawn with CSS only */
+.theme-toggle .icon {
+  width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+/* 5. Hero with the floating glass box --------------------------------- */
+.hero { text-align: center; padding-block: clamp(2rem, 8vw, 4.5rem) 1rem; }
+.hero .tagline { font-size: clamp(1.15rem, 3.5vw, 1.4rem); color: var(--muted); margin-bottom: 1.5rem; }
+.hero .lead { text-align: start; }
+
+.float { display: inline-block; margin-bottom: 1.5rem; }
+.float svg {
+  display: block; width: clamp(7rem, 30vw, 10rem); height: auto;
+  color: var(--accent);
+  filter: drop-shadow(0 .6rem .8rem light-dark(rgb(11 101 117 / .18), rgb(0 0 0 / .45)));
+  animation: float 2.4s ease-in-out 2;   /* 4.8 s total, then it rests (WCAG 2.2.2) */
+}
+.float::after {                           /* the shadow on the "ground" */
+  content: ""; display: block; width: 55%; height: .6rem; margin: .9rem auto 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, light-dark(rgb(11 101 117 / .25), rgb(111 211 224 / .2)), transparent);
+  animation: shadow 2.4s ease-in-out 2;
+}
+@keyframes float  { 50% { transform: translateY(-10px); } }
+@keyframes shadow { 50% { transform: scaleX(.8); opacity: .6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .float svg, .float::after { animation: none; }
+}
+
+/* 6. Content blocks --------------------------------------------------- */
+.lead { font-size: 1.15rem; }
+
+.callout {
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1.5rem 0;
+}
+.callout > :last-child { margin-bottom: 0; }
+
+.levels { display: grid; gap: 1rem; padding: 0; list-style: none;
+          grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.levels li { margin: 0; }
+
+.card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem; background: var(--bg);
+}
+.card h3 { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+
+.badge {
+  display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .03em;
+  text-transform: uppercase; color: var(--accent);
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: .1rem .6rem; margin-bottom: .5rem;
+}
+
+.criteria { padding-inline-start: 1.5rem; }
+.criteria > li { margin-bottom: 1.25rem; }
+.criteria > li::marker { font-weight: 700; color: var(--accent); }
+
+.note { color: var(--muted); font-size: .95rem; }
+
+.draft {
+  display: inline-block; font-size: .85rem; color: var(--muted);
+  border: 1px dashed var(--border); border-radius: var(--radius); padding: .2rem .6rem;
+}
+
+.manifesto p { font-size: 1.1rem; }
+
+.placeholder { background: light-dark(#fff3c4, #3d3415); padding: 0 .25em; border-radius: .25em; }
+
+/* 7. Footer ---------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border); margin-top: 3rem;
+  color: var(--muted); font-size: .95rem;
+}
+.site-footer .wrap { padding-block: 1.5rem; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; }
+.site-footer li + li { margin-top: 0; }
+.site-footer a { color: var(--muted); display: inline-block; padding: .35rem 0; }
+.site-footer a:hover { color: var(--accent); }
+
+.page-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.print-only { display: none; }   /* shown by print.css */
+
+/* 8. Share: QR code ------------------------------------------------- */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.share ul { flex: 1 1 16rem; margin: 0; padding-inline-start: 1.2rem; }
+.qr {
+  /* always dark on white, so every scanner can read it, also in dark mode */
+  background: #fff; border-radius: var(--radius); padding: .25rem;
+  width: 10rem; height: 10rem; flex: none;
+}
+
+/* Print styles live in css/print.css */

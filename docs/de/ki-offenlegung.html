@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Offenlegung · Glass Box</title>
+  <meta name="description" content="Wie diese Website mit KI entstanden ist und wie sie geprüft wird.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1518" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung.html">
+  <link rel="alternate" hreflang="de" href="https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung.html">
+  <link rel="alternate" hreflang="en" href="https://thedivingshellyfish.github.io/glassbox/ai-disclosure.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Glass Box">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <script src="../js/theme.js"></script>
+  <script src="../js/print.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../de/index.html" aria-label="Glass Box – Startseite">
+        <svg aria-hidden="true" focusable="false"><use href="../img/logo.svg#glassbox"></use></svg>
+        <span>Glass Box</span>
+      </a>
+      <nav class="site-nav" aria-label="Haupt">
+        <ul>
+          <li><a href="../de/kriterien.html">Kriterien</a></li>
+          <li><a href="../de/manifest.html">Manifest</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <a class="lang" href="../ai-disclosure.html" hreflang="en" lang="en">English</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="icon" aria-hidden="true"></span>Dunkler Modus
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <h1>KI-Offenlegung</h1>
+      <p class="lead">Diese Seite fordert von Projekten, ihre KI-Nutzung offenzulegen. Hier ist unsere.</p>
+      <p class="draft">Entwurf: wird von der Maintainer:in geprüft und ergänzt.</p>
+
+      <h2>Was mit KI entstanden ist</h2>
+      <ul>
+        <li><strong>Code, Layout und Logo</strong> wurden mit <strong>Claude Code</strong> (Anthropic) geschrieben,
+        nach dem Konzept und den Vorgaben der Maintainer:in.</li>
+        <li><strong>Übersetzungen</strong> zwischen Deutsch und Englisch wurden mit KI entworfen und gegengelesen.</li>
+        <li><strong>Idee, Kriterien und Manifest</strong> stammen von der Maintainer:in.
+        <span class="placeholder">[Bitte ergänzen, ob und wie KI bei den Formulierungen geholfen hat.]</span></li>
+      </ul>
+
+      <h2>Was bei Menschen bleibt</h2>
+      <p>Alle Entscheidungen: was in den Kriterien steht, was veröffentlicht wird und wann.
+      Jede Änderung wird vor dem Push geprüft, und die gesamte Geschichte ist öffentlich im
+      <a href="https://github.com/thedivingshellyfish/glassbox/commits/main">Commit-Log</a>.</p>
+
+      <h2>Wie diese Seite geprüft wird</h2>
+      <ul>
+        <li>Manuelle Durchsicht jeder Änderung vor der Veröffentlichung.</li>
+        <li>Farbkontraste geprüft nach WCAG 2.2, Stufe AA, im hellen und dunklen Modus.</li>
+        <li>Tastaturbedienung und Bildschirmgrößen vom Smartphone bis zum Desktop von Hand getestet.</li>
+        <li>Kein Build-Schritt, keine Abhängigkeiten: Was im Repository liegt, wird genau so ausgeliefert.</li>
+      </ul>
+
+      <h2>Reflexion</h2>
+      <p><span class="placeholder">[Entwurf – bitte in eigenen Worten neu fassen.]</span>
+      Eine Seite über Offenheit mit einem kommerziellen KI-System zu bauen, ist eine Spannung, die wir nicht
+      verstecken wollen. Wir nutzen es, weil es uns die Arbeit möglich macht, und legen es offen, damit du
+      selbst urteilen kannst. Das Ergebnis gehört der Allmende: frei zu lesen, frei zu nutzen, frei zu verbessern.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Fußzeile">
+        <ul>
+          <li><a href="../de/ki-offenlegung.html" aria-current="page">KI-Offenlegung</a></li>
+          <li><a href="../de/impressum.html">Impressum & Datenschutz</a></li>
+          <li><a href="https://github.com/thedivingshellyfish/glassbox">Quellcode</a></li>
+        </ul>
+      </nav>
+      <p>Code: <a href="https://github.com/thedivingshellyfish/glassbox/blob/main/LICENSE">MIT</a> · Inhalte: <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a> (gemeinfrei)</p>
+      <p class="page-tools">
+        <a class="pill" href="../pdf/glassbox-de.pdf" type="application/pdf">PDF (A4)</a>
+        <button class="pill" id="print-button" type="button" hidden>Diese Seite drucken</button>
+      </p>
+      <p>Kein Tracking. Keine Cookies. Keine externen Ressourcen.</p>
+      <p class="print-only">Online: https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung.html</p>
+    </div>
+  </footer>
+</body>
+</html>

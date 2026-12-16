@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI disclosure · Glass Box</title>
+  <meta name="description" content="How this website was made with AI, and how it is checked.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfcfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1518" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://thedivingshellyfish.github.io/glassbox/ai-disclosure.html">
+  <link rel="alternate" hreflang="en" href="https://thedivingshellyfish.github.io/glassbox/ai-disclosure.html">
+  <link rel="alternate" hreflang="de" href="https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Glass Box">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/theme.js"></script>
+  <script src="js/print.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Glass Box – home">
+        <svg aria-hidden="true" focusable="false"><use href="img/logo.svg#glassbox"></use></svg>
+        <span>Glass Box</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="criteria.html">Criteria</a></li>
+          <li><a href="manifesto.html">Manifesto</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <a class="lang" href="de/ki-offenlegung.html" hreflang="de" lang="de">Deutsch</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="icon" aria-hidden="true"></span>Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <h1>AI disclosure</h1>
+      <p class="lead">This site asks projects to disclose how they use AI. So here is ours.</p>
+      <p class="draft">Draft: to be reviewed and completed by the maintainer.</p>
+
+      <h2>What was made with AI</h2>
+      <ul>
+        <li><strong>Code, layout and logo</strong> were written with <strong>Claude Code</strong> (Anthropic),
+        following the maintainer's concept and instructions.</li>
+        <li><strong>Translations</strong> between German and English were drafted with AI and reviewed by the maintainer.</li>
+        <li><strong>The idea, the criteria and the manifesto</strong> come from the maintainer.
+        <span class="placeholder">[Please state whether and how AI helped with the wording.]</span></li>
+      </ul>
+
+      <h2>What stays with people</h2>
+      <p>All decisions: what the criteria say, what is published, and when.
+      Every change is reviewed before it is pushed, and the full history is public in the
+      <a href="https://github.com/thedivingshellyfish/glassbox/commits/main">commit log</a>.</p>
+
+      <h2>How this site is checked</h2>
+      <ul>
+        <li>Manual review of every change before it is published.</li>
+        <li>Colour contrast checked against WCAG 2.2, level AA, in light and dark mode.</li>
+        <li>Keyboard navigation and screen sizes from phone to desktop tested by hand.</li>
+        <li>No build step and no dependencies: what is in the repository is exactly what is served.</li>
+      </ul>
+
+      <h2>Reflection</h2>
+      <p><span class="placeholder">[Draft – please rewrite in your own words.]</span>
+      Building a site about openness with a commercial AI system is a tension we do not want to hide.
+      We use it because it makes the work possible for us, and we disclose it so that you can judge for yourself.
+      The result belongs to the commons: free to read, free to reuse, free to improve.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="ai-disclosure.html" aria-current="page">AI disclosure</a></li>
+          <li><a href="imprint.html">Imprint & privacy</a></li>
+          <li><a href="https://github.com/thedivingshellyfish/glassbox">Source code</a></li>
+        </ul>
+      </nav>
+      <p>Code: <a href="https://github.com/thedivingshellyfish/glassbox/blob/main/LICENSE">MIT</a> · Content: <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0 1.0</a> (public domain)</p>
+      <p class="page-tools">
+        <a class="pill" href="pdf/glassbox-en.pdf" type="application/pdf">PDF (A4)</a>
+        <button class="pill" id="print-button" type="button" hidden>Print this page</button>
+      </p>
+      <p>No tracking. No cookies. No external resources.</p>
+      <p class="print-only">Online: https://thedivingshellyfish.github.io/glassbox/ai-disclosure.html</p>
+    </div>
+  </footer>
+</body>
+</html>
