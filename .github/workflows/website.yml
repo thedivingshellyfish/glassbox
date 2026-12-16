@@ -38,8 +38,11 @@ jobs:
         with:
           node-version: 22
 
+      # the PDFs are printed with Inter, so their page breaks are the same
+      # in CI and on a machine with Inter (fonts from Ubuntu, nothing external)
       - name: PDFs (all chapters, A4)
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-inter
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
           node tools/make-pdf.mjs public
