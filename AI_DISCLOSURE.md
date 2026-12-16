@@ -1,15 +1,13 @@
 # AI disclosure
 
 This project asks others to disclose how they use AI (criterion 3), so it does the same.
-German version: <https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung.html>
-
-> **Draft:** to be reviewed and completed by the maintainer. Passages in [brackets] are open.
+German version: <https://thedivingshellyfish.github.io/glassbox/de/ki-offenlegung/>
 
 ## What was made with AI
 
 - **Code, layout and logo** were written with Claude Code (Anthropic), following the maintainer's concept and instructions.
 - **Translations** between German and English were drafted with AI and reviewed by the maintainer.
-- **The idea, the criteria and the manifesto** come from the maintainer. [Please state whether and how AI helped with the wording.]
+- **The idea, the criteria and the manifesto** come from the maintainer.
 
 ## What stays with people
 
@@ -28,4 +26,4 @@ Commits that were written with AI assistance carry a `Co-Authored-By:` trailer n
 
 ## Reflection
 
-[Draft – please rewrite in your own words.] Building a project about openness with a commercial AI system is a tension we do not want to hide. We use it because it makes the work possible for us, and we disclose it so that you can judge for yourself. The result belongs to the commons: free to read, free to reuse, free to improve.
+In order to enable a form of expressing openness using AI systems, I myself face a conflict that should not be concealed. I use AI systems because they make this work possible in the first place. Form your own opinion! The ideas and the project are intended to belong to the public, to the commons: freely readable, freely reusable, freely improvable.

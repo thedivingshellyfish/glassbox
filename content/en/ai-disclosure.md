@@ -7,9 +7,6 @@ description: "How this website was made with AI, and how it is checked."
 This site asks projects to disclose how they use AI. So here is ours.
 {.lead}
 
-Draft: to be reviewed and completed by the maintainer.
-{.draft}
-
 ## What was made with AI
 
 - **Code, layout and logo** were written with **Claude Code** (Anthropic),

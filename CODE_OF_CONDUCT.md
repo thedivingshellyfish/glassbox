@@ -15,6 +15,6 @@ Harassment, discrimination, insults, personal attacks, publishing others' privat
 
 ## If something happens
 
-Contact the maintainer at [contact address – to be added]. Reports are handled confidentially. The maintainer may remove contributions or exclude people who break this code.
+Contact the maintainer at jellyqda @ systemli.org. Reports are handled confidentially. The maintainer may remove contributions or exclude people who break this code.
 
 This code is inspired by the [Contributor Covenant](https://www.contributor-covenant.org/).

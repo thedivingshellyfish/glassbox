@@ -12,7 +12,8 @@ Franz-Mehring-Platz 1\
 10243 Berlin\
 Deutschland
 
-E-Mail: jellyqda @ systemli.org
+E-Mail: jellyqda @ systemli.org\
+ORCID: [0009-0007-8371-9465](https://orcid.org/0009-0007-8371-9465)
 
 Kriterium 1 gilt auch für diese Seite.
 {.note}

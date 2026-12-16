@@ -8,9 +8,6 @@ Eight criteria in three levels. Every project that wants to carry the
 Glass Box badge meets the **Maxim**. **Plus** and **Excellent** build on it.
 {.lead}
 
-Draft: the assignment of the levels is still under discussion.
-{.draft}
-
 ## Maxim {#maxim}
 
 The basic stance. All five criteria are required.

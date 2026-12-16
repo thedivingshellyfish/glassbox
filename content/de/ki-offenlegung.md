@@ -7,9 +7,6 @@ description: "Wie diese Website mit KI entstanden ist und wie sie geprüft wird.
 Diese Seite fordert von Projekten, ihre KI-Nutzung offenzulegen. Hier ist unsere.
 {.lead}
 
-Entwurf: wird von der Maintainer:in geprüft und ergänzt.
-{.draft}
-
 ## Was mit KI entstanden ist
 
 - **Code, Layout und Logo** wurden mit **Claude Code** (Anthropic) geschrieben,
@@ -33,4 +30,4 @@ Jede Änderung wird vor dem Push geprüft, und die gesamte Geschichte ist öffen
 
 ## Reflexion
 
-Um eine Form des Ausdrucks von Offenheit mithilfe von KI-Systemen zu ermöglichen, stehe ich selbst vor einem Konflikt, der nicht verschleiert werden sollte. Ich nutze KI-Systeme, weil sie diese Arbeit erst überhaupt erst möglich machen. Bilde dir selbst eine eigene Meinung! Die Ideen und das Projekt sollen der Öffentlichkeit, den Commons gehören: frei lesbar, frei wiederverwendbar, frei verbesserbar.
+Um eine Form des Ausdrucks von Offenheit mithilfe von KI-Systemen zu ermöglichen, stehe ich selbst vor einem Konflikt, der nicht verschleiert werden sollte. Ich nutze KI-Systeme, weil sie diese Arbeit überhaupt erst möglich machen. Bilde dir selbst eine eigene Meinung! Die Ideen und das Projekt sollen der Öffentlichkeit, den Commons gehören: frei lesbar, frei wiederverwendbar, frei verbesserbar.

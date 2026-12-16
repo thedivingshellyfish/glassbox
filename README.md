@@ -12,6 +12,7 @@ AI is already a black box. If the code created with it is proprietary as well, t
 - Criteria: <https://thedivingshellyfish.github.io/glassbox/criteria/> · source: [`content/en/criteria.md`](content/en/criteria.md)
 - Manifesto: <https://thedivingshellyfish.github.io/glassbox/manifesto/> · source: [`content/en/manifesto.md`](content/en/manifesto.md)
 - How this project uses AI: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
+- Maintainer: Shelly Pröhl, ORCID [0009-0007-8371-9465](https://orcid.org/0009-0007-8371-9465) · how to cite: [`CITATION.cff`](CITATION.cff)
 
 > **Status:** draft 0.1, open for discussion.
 

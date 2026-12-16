@@ -1,0 +1,28 @@
+# Citation metadata. GitHub shows it as "Cite this repository";
+# Zenodo reads it for the archive entry and DOI of each release.
+cff-version: 1.2.0
+message: "If you refer to Glass Box, please cite it like this."
+type: software
+title: "Glass Box – No double black box"
+abstract: >-
+  Open criteria (with badge levels Maxim, Plus, Excellent) and a manifesto
+  for software built with generative AI: open source, public repository,
+  disclosed AI use, free licences, no paywall, no data trading, privacy first.
+authors:
+  - given-names: Shelly
+    family-names: Pröhl
+    orcid: "https://orcid.org/0009-0007-8371-9465"
+version: 0.1.0
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/thedivingshellyfish/glassbox"
+url: "https://thedivingshellyfish.github.io/glassbox/"
+keywords:
+  - open source
+  - generative AI
+  - AI disclosure
+  - transparency
+  - privacy
+  - criteria
+  - open science

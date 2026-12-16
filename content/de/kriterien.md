@@ -8,9 +8,6 @@ Acht Kriterien in drei Stufen. Jedes Projekt, das das Glass-Box-Badge tragen mö
 erfüllt die **Maxime**. **Plus** und **Exzellent** bauen darauf auf.
 {.lead}
 
-Entwurf: Die Zuordnung der Stufen ist noch in Diskussion.
-{.draft}
-
 ## Maxime {#maxime}
 
 Die Grundhaltung. Alle fünf Kriterien sind erforderlich.
