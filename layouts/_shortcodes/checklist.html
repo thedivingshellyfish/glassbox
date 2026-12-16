@@ -1,0 +1,6 @@
+{{- /* Shows the checklist template of this language, from static/checklist/.
+       One source: the file people copy is the file shown here. {{< checklist >}} */ -}}
+{{- $file := printf "static/checklist/GLASSBOX.%s.md" site.Language.Lang }}
+<div class="checklist">
+{{ readFile $file | replaceRE `^# [^\n]*\n+` "" | replaceRE `(?m)^## ` "### " | .Page.RenderString (dict "display" "block") }}
+</div>

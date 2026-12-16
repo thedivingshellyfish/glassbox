@@ -24,13 +24,13 @@ const BOOKS = {
   en: {
     start: "index.html", out: "pdf/glassbox-en.pdf", qr: "img/qr-en.svg",
     intro: "Introduction", contents: "Contents", page: "Page",
-    chapters: ["index.html", "criteria/index.html", "manifesto/index.html",
+    chapters: ["index.html", "criteria/index.html", "manifesto/index.html", "badges/index.html",
                "ai-disclosure/index.html", "imprint/index.html"],
   },
   de: {
     start: "de/index.html", out: "pdf/glassbox-de.pdf", qr: "img/qr-de.svg",
     intro: "Einführung", contents: "Inhalt", page: "Seite",
-    chapters: ["de/index.html", "de/kriterien/index.html", "de/manifest/index.html",
+    chapters: ["de/index.html", "de/kriterien/index.html", "de/manifest/index.html", "de/badges/index.html",
                "de/ki-offenlegung/index.html", "de/impressum/index.html"],
   },
 };

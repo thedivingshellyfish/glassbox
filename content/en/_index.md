@@ -53,3 +53,4 @@ and about using these systems in the spirit of the commons.
 No tracking, no cookies, no external resources, one small script for light and dark mode.
 The [source code](https://github.com/thedivingshellyfish/glassbox) is public, and
 [how this site was made with AI]({{< relref "ai-disclosure" >}}) is disclosed.
+Glass Box checks itself with its own [checklist](https://github.com/thedivingshellyfish/glassbox/blob/main/GLASSBOX.md).

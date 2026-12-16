@@ -67,5 +67,4 @@ This shows whether the project is actively maintained, and it makes the project 
 > The first level is not a minimum to tick off but a stance. And “Premium” would sound like
 > a paid tier, which contradicts criterion 5.
 
-Badges for each level and a checklist for self-assessment will follow.
-{.note}
+Check your project with the [checklist and show its level with a badge]({{< relref "badges" >}}).

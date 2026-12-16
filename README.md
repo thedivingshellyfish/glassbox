@@ -2,6 +2,8 @@
 
 <img src="static/img/readme-logo.svg" alt="" width="96" align="right">
 
+[![Glass Box: Plus](https://thedivingshellyfish.github.io/glassbox/badges/glassbox-plus.svg)](GLASSBOX.md)
+
 **English** · [Deutsch](#deutsch)
 
 Glass Box is an open set of criteria (with badge levels) for software that is built with generative AI, and a manifesto on why such software should be open, traceable and serve the common good.
@@ -24,16 +26,19 @@ With [Hugo](https://gohugo.io), like the jellyqda website: the pages are Markdow
 content/en/, content/de/    the pages as Markdown – this is where texts are edited
   _index.md                 start page          criteria.md / kriterien.md
   manifesto.md / manifest.md                    ai-disclosure.md / ki-offenlegung.md
-  imprint.md / impressum.md
+  imprint.md / impressum.md                     badges.md (both languages)
 layouts/                    page templates (baseof, home, single, 404)
 layouts/_partials/          head, header, footer, logo
-layouts/_shortcodes/        building blocks for Markdown: criterion, levels, level, share, todo
+layouts/_shortcodes/        building blocks for Markdown: criterion, levels, level, share, todo, badge, checklist
 i18n/en.toml, i18n/de.toml  interface texts (buttons, footer)
 static/css/main.css         screen styles (light/dark via light-dark())
 static/css/print.css        print and PDF: A4, chapters, no split blocks
 static/js/theme.js          light/dark toggle (optional)
 static/js/print.js          "Print this page" button (optional)
 static/img/                 logo (SVG sprite), QR codes
+static/badges/              the three level badges (SVG)
+static/checklist/           self-assessment checklist to copy, EN and DE
+GLASSBOX.md                 this project's own self-assessment
 static/icons/, favicon.svg, manifest.webmanifest   favicon and home screen app
 hugo.toml                   languages, menus, site address
 tools/setup_hugo.sh         installs the pinned Hugo version (checked by SHA-256)

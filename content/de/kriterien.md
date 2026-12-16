@@ -67,5 +67,4 @@ Das macht sichtbar, ob das Projekt aktiv gepflegt wird, und macht es zitierbar.
 > Die erste Stufe ist kein Minimum zum Abhaken, sondern eine Haltung. Und „Premium“ klänge
 > nach Bezahlstufe, das widerspräche Kriterium 5.
 
-Badges für jede Stufe und eine Checkliste zur Selbstprüfung folgen.
-{.note}
+Prüfe dein Projekt mit der [Checkliste und zeige seine Stufe mit einem Badge]({{< relref "badges" >}}).

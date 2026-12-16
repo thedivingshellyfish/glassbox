@@ -52,7 +52,7 @@ main a[href^="http"]::after {
 /* headings stay with what follows; nothing is split */
 h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
 p, li, blockquote { orphans: 3; widows: 3; }
-.block, .card, .callout, main blockquote, .share, ul, figure, img, svg,
+.block, .card, .callout, main blockquote, .share, ul, figure, img, svg, pre,
 p, li {   /* a paragraph is never split: no single words on a new page */
   break-inside: avoid; page-break-inside: avoid;
 }
@@ -78,3 +78,6 @@ p, li {   /* a paragraph is never split: no single words on a new page */
 .cover .share { justify-content: center; margin-top: 8mm; }
 .cover .qr { width: 32mm; height: 32mm; }
 .cover a::after { content: none !important; }
+
+/* badges page: code snippets wrap instead of running off the page */
+pre { border: 1px solid #999; }

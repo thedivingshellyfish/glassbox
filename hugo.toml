@@ -31,6 +31,8 @@ defaultContentLanguageInSubdir = false
     block = true          # {.lead} or {.note} under a paragraph sets its class
   [markup.goldmark.renderer]
     unsafe = false        # no raw HTML in Markdown: use the shortcodes
+[markup.highlight]
+  codeFences = false      # code blocks stay plain, styled by main.css (light, dark, print)
 
 [languages.en]
   languageName = "English"
@@ -57,6 +59,10 @@ defaultContentLanguageInSubdir = false
   name = "Manifesto"
   pageRef = "/manifesto"
   weight = 20
+[[languages.en.menus.main]]
+  name = "Badges"
+  pageRef = "/badges"
+  weight = 30
 [[languages.en.menus.footer]]
   name = "AI disclosure"
   pageRef = "/ai-disclosure"
@@ -74,6 +80,10 @@ defaultContentLanguageInSubdir = false
   name = "Manifest"
   pageRef = "/manifest"
   weight = 20
+[[languages.de.menus.main]]
+  name = "Badges"
+  pageRef = "/badges"
+  weight = 30
 [[languages.de.menus.footer]]
   name = "KI-Offenlegung"
   pageRef = "/ki-offenlegung"

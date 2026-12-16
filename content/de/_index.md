@@ -54,3 +54,4 @@ und darüber, diese Systeme im Geist der Allmende zu nutzen.
 Kein Tracking, keine Cookies, keine externen Ressourcen, ein kleines Skript für Hell und Dunkel.
 Der [Quellcode](https://github.com/thedivingshellyfish/glassbox) ist öffentlich, und
 [wie diese Seite mit KI entstanden ist]({{< relref "ki-offenlegung" >}}), wird offengelegt.
+Glass Box prüft sich selbst mit der eigenen [Checkliste](https://github.com/thedivingshellyfish/glassbox/blob/main/GLASSBOX.md).
