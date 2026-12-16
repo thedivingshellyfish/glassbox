@@ -1,33 +1,37 @@
-// Glass Box – builds the A4 PDFs in docs/pdf/ from the HTML pages.
+// Glass Box – builds the A4 PDFs from the website that Hugo has built.
 //
-// The website itself needs no build step. Only run this when texts change,
-// then commit the new PDFs. Needs Node.js and Playwright (dev tool only):
+// Runs in CI on every push (.github/workflows/website.yml), so the PDFs
+// always match the Markdown. Locally (optional), after `hugo`:
 //
 //   npm install --no-save playwright && npx playwright install chromium
-//   node tools/make-pdf.mjs
+//   node tools/make-pdf.mjs public
 //
+// Writes public/pdf/glassbox-en.pdf and public/pdf/glassbox-de.pdf.
 // Every chapter (= one page of the site) starts on a new A4 page.
 // Splitting of blocks is prevented by css/print.css.
 
 import { chromium } from "playwright";
 import http from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DOCS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../docs");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DOCS = path.resolve(ROOT, process.argv[2] || "public");   // the built site
 const SITE = "https://thedivingshellyfish.github.io/glassbox/";
 
 const BOOKS = {
   en: {
     start: "index.html", out: "pdf/glassbox-en.pdf", qr: "img/qr-en.svg",
     intro: "Introduction", contents: "Contents", page: "Page",
-    chapters: ["index.html", "criteria.html", "manifesto.html", "ai-disclosure.html", "imprint.html"],
+    chapters: ["index.html", "criteria/index.html", "manifesto/index.html",
+               "ai-disclosure/index.html", "imprint/index.html"],
   },
   de: {
     start: "de/index.html", out: "pdf/glassbox-de.pdf", qr: "img/qr-de.svg",
     intro: "Einführung", contents: "Inhalt", page: "Seite",
-    chapters: ["de/index.html", "de/kriterien.html", "de/manifest.html", "de/ki-offenlegung.html", "de/impressum.html"],
+    chapters: ["de/index.html", "de/kriterien/index.html", "de/manifest/index.html",
+               "de/ki-offenlegung/index.html", "de/impressum/index.html"],
   },
 };
 
@@ -36,7 +40,8 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 // tiny local web server, so that relative links and the SVG sprite work
 const server = http.createServer(async (req, res) => {
-  const file = path.join(DOCS, decodeURIComponent(new URL(req.url, "http://x").pathname));
+  let file = path.join(DOCS, decodeURIComponent(new URL(req.url, "http://x").pathname));
+  if (file.endsWith(path.sep)) file += "index.html";
   if (!file.startsWith(DOCS)) { res.writeHead(403).end(); return; }
   try {
     res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
@@ -46,6 +51,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const LOCAL = `http://127.0.0.1:${server.address().port}/`;
 
+await mkdir(path.join(DOCS, "pdf"), { recursive: true });
 const browser = await chromium.launch();
 for (const [lang, book] of Object.entries(BOOKS)) {
   const page = await browser.newPage();
@@ -81,7 +87,7 @@ for (const [lang, book] of Object.entries(BOOKS)) {
           const v = el.getAttribute(attr);
           if (v && !v.startsWith("#")) {
             const abs = new URL(v, url).href;
-            el.setAttribute(attr, attr === "href" ? abs.replace(LOCAL, SITE) : abs);
+            el.setAttribute(attr, attr === "href" ? abs.replace(LOCAL, SITE).replace(/index\.html$/, "") : abs);
           }
         }
       });

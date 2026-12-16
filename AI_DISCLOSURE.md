@@ -24,7 +24,7 @@ Commits that were written with AI assistance carry a `Co-Authored-By:` trailer n
 - Manual review of every change before it is published.
 - Colour contrast checked against WCAG 2.2 level AA, in light and dark mode.
 - Keyboard navigation and screen sizes from 320 px phones to desktop tested.
-- No build step and no dependencies: the repository is exactly what is served.
+- Few moving parts: Hugo turns Markdown into plain HTML, no JavaScript frameworks, no external resources.
 
 ## Reflection
 

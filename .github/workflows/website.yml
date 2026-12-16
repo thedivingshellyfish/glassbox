@@ -1,0 +1,61 @@
+# Build & deploy the website:
+#   Hugo      -> pages from content/ (Markdown) with layouts/, i18n/, static/
+#   PDFs      -> tools/make-pdf.mjs prints all chapters from the built site (A4)
+#   deploy    -> GitHub Pages
+#
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions"
+
+name: website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # pinned release file, checked by SHA-256 (no third-party action)
+      - name: Hugo
+        run: bash tools/setup_hugo.sh >> "$GITHUB_PATH"
+
+      - name: Build the website with Hugo
+        run: hugo --gc --panicOnWarning
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: PDFs (all chapters, A4)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tools/make-pdf.mjs public
+
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

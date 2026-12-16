@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="{{ i18n "footer_nav" }}">
+      <ul>
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "footer" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+        <li><a href="{{ site.Params.repo }}">{{ i18n "source" }}</a></li>
+      </ul>
+    </nav>
+    <p>{{ i18n "licence" (dict "repo" site.Params.repo) | safeHTML }}</p>
+    <p class="page-tools">
+      <a class="pill" href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">{{ i18n "pdf" }}</a>
+      <button class="pill" id="print-button" type="button" hidden>{{ i18n "print" }}</button>
+    </p>
+    <p>{{ i18n "note" }}</p>
+    <p class="print-only">{{ i18n "online" }} {{ site.Params.siteURL }}{{ strings.TrimPrefix "/" .RelPermalink }}</p>
+  </div>
+</footer>

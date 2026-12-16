@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="hero pdf-skip" aria-labelledby="title">
+    {{ partial "logo.html" (dict "class" "float") }}
+    <h1 id="title">{{ site.Title }}</h1>
+    <p class="tagline">{{ .Params.tagline }}</p>
+    {{- with .Params.note }}
+    <p class="draft">{{ . }}</p>
+    {{- end }}
+    <p class="lead">{{ .Params.lead }}</p>
+  </section>
+  {{ .Content }}
+</div>
+{{ end }}

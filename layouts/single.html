@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="wrap{{ with .Params.class }} {{ . }}{{ end }}">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.note }}
+  <p class="draft">{{ . }}</p>
+  {{- end }}
+  {{ .Content }}
+</div>
+{{ end }}

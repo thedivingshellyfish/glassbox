@@ -1,0 +1,84 @@
+# Glass Box website, built with Hugo (https://gohugo.io).
+#
+#   content/en, content/de   pages as Markdown (one file per page and language)
+#   layouts/                 page templates: header and footer exist only once
+#   layouts/_shortcodes/     small building blocks for the Markdown pages
+#   i18n/                    texts of the interface (menu, buttons, footer)
+#   static/                  copied as it is: CSS, JS, logo, icons, QR codes
+#
+# Preview:  hugo server            Build:  hugo --gc   (output in public/)
+# The PDFs are built by tools/make-pdf.mjs from public/ (in CI on every push).
+
+# baseURL "/" + relativeURLs: every link is written relative, so the site
+# works under /glassbox/ on GitHub Pages, in a fork and opened from disk.
+# Absolute addresses (canonical, hreflang, QR codes) use params.siteURL.
+baseURL = "/"
+relativeURLs = true
+title = "Glass Box"
+disableDefaultLanguageRedirect = true
+disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt"]
+timeZone = "Europe/Berlin"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[params]
+  siteURL = "https://thedivingshellyfish.github.io/glassbox/"
+  repo = "https://github.com/thedivingshellyfish/glassbox"
+
+[markup.goldmark]
+  [markup.goldmark.parser.attribute]
+    block = true          # {.lead} or {.note} under a paragraph sets its class
+  [markup.goldmark.renderer]
+    unsafe = false        # no raw HTML in Markdown: use the shortcodes
+
+[languages.en]
+  languageName = "English"
+  weight = 1
+  contentDir = "content/en"
+  [languages.en.params]
+    pdf = "pdf/glassbox-en.pdf"
+
+[languages.de]
+  languageName = "Deutsch"
+  weight = 2
+  contentDir = "content/de"
+  # GitHub Pages only uses /404.html (it speaks both languages)
+  disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt", "404"]
+  [languages.de.params]
+    pdf = "pdf/glassbox-de.pdf"
+
+# Menus: "main" in the header, "footer" at the bottom of every page
+[[languages.en.menus.main]]
+  name = "Criteria"
+  pageRef = "/criteria"
+  weight = 10
+[[languages.en.menus.main]]
+  name = "Manifesto"
+  pageRef = "/manifesto"
+  weight = 20
+[[languages.en.menus.footer]]
+  name = "AI disclosure"
+  pageRef = "/ai-disclosure"
+  weight = 10
+[[languages.en.menus.footer]]
+  name = "Imprint & privacy"
+  pageRef = "/imprint"
+  weight = 20
+
+[[languages.de.menus.main]]
+  name = "Kriterien"
+  pageRef = "/kriterien"
+  weight = 10
+[[languages.de.menus.main]]
+  name = "Manifest"
+  pageRef = "/manifest"
+  weight = 20
+[[languages.de.menus.footer]]
+  name = "KI-Offenlegung"
+  pageRef = "/ki-offenlegung"
+  weight = 10
+[[languages.de.menus.footer]]
+  name = "Impressum & Datenschutz"
+  pageRef = "/impressum"
+  weight = 20

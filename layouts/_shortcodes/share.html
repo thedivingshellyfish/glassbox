@@ -1,0 +1,10 @@
+{{- /* QR code, PDF and home screen hint. Not part of the PDF book (pdf-skip).
+       {{< share title="Share and save" alt="QR code …" >}}Markdown list{{< /share >}} */ -}}
+{{- $lang := site.Language.Lang }}
+<section class="pdf-skip" aria-labelledby="share">
+  <h2 id="share">{{ .Get "title" }}</h2>
+  <div class="share">
+    <img class="qr" src="{{ printf "img/qr-%s.svg" $lang | relURL }}" width="160" height="160" alt="{{ .Get "alt" }}">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</section>

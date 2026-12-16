@@ -139,13 +139,14 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface);
 /* 6. Content blocks --------------------------------------------------- */
 .lead { font-size: 1.15rem; }
 
-.callout {
+.callout, main blockquote {
   border-inline-start: 4px solid var(--accent);
   background: var(--surface);
   padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0;
   margin: 1.5rem 0;
 }
-.callout > :last-child { margin-bottom: 0; }
+.callout > :last-child, main blockquote > :last-child { margin-bottom: 0; }
+main blockquote { margin-inline: 0; }
 
 .levels { display: grid; gap: 1rem; padding: 0; list-style: none;
           grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
