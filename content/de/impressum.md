@@ -6,8 +6,12 @@ description: "Wer für diese Website verantwortlich ist und was mit deinen Daten
 
 ## Verantwortlich für diese Seite
 
-{{< todo "[Name]" >}}\
-{{< todo "[Anschrift]" >}}\
+Shelly Pröhl | jellyqda\
+c/o infinit access g.U.G.\
+Franz-Mehring-Platz 1\
+10243 Berlin\
+Deutschland
+
 E-Mail: {{< todo "[E-Mail-Adresse]" >}}
 
 Kriterium 1 gilt auch für diese Seite.

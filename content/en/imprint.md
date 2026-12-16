@@ -6,8 +6,12 @@ description: "Who is responsible for this website, and what happens to your data
 
 ## Responsible for this site
 
-{{< todo "[Name]" >}}\
-{{< todo "[Postal address]" >}}\
+Shelly Pröhl | jellyqda\
+c/o infinit access g.U.G.\
+Franz-Mehring-Platz 1\
+10243 Berlin\
+Germany
+
 Email: {{< todo "[email address]" >}}
 
 Criterion 1 applies to this site as well.

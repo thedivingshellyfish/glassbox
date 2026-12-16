@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="wrap{{ with .Params.class }} {{ . }}{{ end }}">
   <h1>{{ .Title }}</h1>
+  {{ partial "page-tools.html" . }}
   {{- with .Params.note }}
   <p class="draft">{{ . }}</p>
   {{- end }}

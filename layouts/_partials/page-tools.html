@@ -1,0 +1,5 @@
+{{- /* PDF and print, under the main heading. Not printed and not in the PDF book. */ -}}
+<p class="page-tools pdf-skip">
+  <a class="pill pill-pdf" href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">{{ i18n "pdf" }}</a>
+  <button class="pill pill-print" id="print-button" type="button" hidden>{{ i18n "print" }}</button>
+</p>

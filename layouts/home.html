@@ -4,6 +4,7 @@
     {{ partial "logo.html" (dict "class" "float") }}
     <h1 id="title">{{ site.Title }}</h1>
     <p class="tagline">{{ .Params.tagline }}</p>
+    {{ partial "page-tools.html" . }}
     {{- with .Params.note }}
     <p class="draft">{{ . }}</p>
     {{- end }}

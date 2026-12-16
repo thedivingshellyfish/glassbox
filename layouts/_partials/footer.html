@@ -9,10 +9,6 @@
       </ul>
     </nav>
     <p>{{ i18n "licence" (dict "repo" site.Params.repo) | safeHTML }}</p>
-    <p class="page-tools">
-      <a class="pill" href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">{{ i18n "pdf" }}</a>
-      <button class="pill" id="print-button" type="button" hidden>{{ i18n "print" }}</button>
-    </p>
     <p>{{ i18n "note" }}</p>
     <p class="print-only">{{ i18n "online" }} {{ site.Params.siteURL }}{{ strings.TrimPrefix "/" .RelPermalink }}</p>
   </div>
