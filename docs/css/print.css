@@ -49,7 +49,8 @@ main a[href^="http"]::after {
 /* headings stay with what follows; nothing is split */
 h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
 p, li, blockquote { orphans: 3; widows: 3; }
-.block, .card, .callout, .share, ul, figure, img, svg {
+.block, .card, .callout, .share, ul, figure, img, svg,
+p, li {   /* a paragraph is never split: no single words on a new page */
   break-inside: avoid; page-break-inside: avoid;
 }
 
@@ -57,7 +58,10 @@ p, li, blockquote { orphans: 3; widows: 3; }
 .chapter { break-before: page; page-break-before: always; }
 .cover   { break-after: page;  page-break-after: always; }
 
-.levels { grid-template-columns: repeat(3, 1fr); }
+.levels { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.card { padding: 3mm 4mm; }
+.card p { line-height: 1.4; }
+.callout { padding: 3mm 5mm; margin: 4mm 0; }
 .card, .callout { background: #fff; border-color: #999; }
 .badge { color: #000; }
 .placeholder { background: none; border-bottom: 1px dashed #000; }
