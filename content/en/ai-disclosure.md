@@ -16,7 +16,6 @@ Draft: to be reviewed and completed by the maintainer.
   following the maintainer's concept and instructions.
 - **Translations** between German and English were drafted with AI and reviewed by the maintainer.
 - **The idea, the criteria and the manifesto** come from the maintainer.
-  {{< todo "[Please state whether and how AI helped with the wording.]" >}}
 
 ## What stays with people
 
