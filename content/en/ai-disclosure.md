@@ -33,7 +33,4 @@ Every change is reviewed before it is pushed, and the full history is public in 
 
 ## Reflection
 
-{{< todo "[Draft – please rewrite in your own words.]" >}}
-Building a site about openness with a commercial AI system is a tension we do not want to hide.
-We use it because it makes the work possible for us, and we disclose it so that you can judge for yourself.
-The result belongs to the commons: free to read, free to reuse, free to improve.
+In order to enable a form of expressing openness using AI systems, I myself face a conflict that should not be concealed. I use AI systems because they make this work possible in the first place. Form your own opinion! The ideas and the project are intended to belong to the public, to the commons: freely readable, freely reusable, freely improvable.
