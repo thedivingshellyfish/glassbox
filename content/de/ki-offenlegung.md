@@ -33,7 +33,4 @@ Jede Änderung wird vor dem Push geprüft, und die gesamte Geschichte ist öffen
 
 ## Reflexion
 
-{{< todo "[Entwurf – bitte in eigenen Worten neu fassen.]" >}}
-Eine Seite über Offenheit mit einem kommerziellen KI-System zu bauen, ist eine Spannung, die wir nicht
-verstecken wollen. Wir nutzen es, weil es uns die Arbeit möglich macht, und legen es offen, damit du
-selbst urteilen kannst. Das Ergebnis gehört der Allmende: frei zu lesen, frei zu nutzen, frei zu verbessern.
+Um eine Form des Ausdrucks von Offenheit mithilfe von KI-Systemen zu ermöglichen, stehe ich selbst vor einem Konflikt, der nicht verschleiert werden sollte. Ich nutze KI-Systeme, weil sie diese Arbeit erst überhaupt erst möglich machen. Bilde dir selbst eine eigene Meinung! Die Ideen und das Projekt sollen der Öffentlichkeit, den Commons gehören: frei lesbar, frei wiederverwendbar, frei verbesserbar.
