@@ -12,7 +12,7 @@ Franz-Mehring-Platz 1\
 10243 Berlin\
 Deutschland
 
-E-Mail: {{< todo "[E-Mail-Adresse]" >}}
+E-Mail: jellyqda @ systemli.org
 
 Kriterium 1 gilt auch für diese Seite.
 {.note}
