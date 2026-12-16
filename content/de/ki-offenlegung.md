@@ -16,7 +16,6 @@ Entwurf: wird von der Maintainer:in geprüft und ergänzt.
   nach dem Konzept und den Vorgaben der Maintainer:in.
 - **Übersetzungen** zwischen Deutsch und Englisch wurden mit KI entworfen und gegengelesen.
 - **Idee, Kriterien und Manifest** stammen von der Maintainer:in.
-  {{< todo "[Bitte ergänzen, ob und wie KI bei den Formulierungen geholfen hat.]" >}}
 
 ## Was bei Menschen bleibt
 
