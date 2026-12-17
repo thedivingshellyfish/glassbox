@@ -69,10 +69,16 @@ git clone https://github.com/thedivingshellyfish/glassbox
 glassbox/tools/glassbox-check.sh path/to/your-project
 ```
 
+No `GLASSBOX.md` yet? Add `--init` (English) or `--init de` (German), and the check writes a draft:
+the checklist with a tick and an evidence link for everything it found. Date, name and level stay
+open for you, because only you can vouch for them. An existing file is never overwritten.
+
 A machine can only see whether evidence is there, not whether it is true.
 It finds a licence, `CITATION.cff` with an ORCID, a Zenodo DOI, an AI disclosure,
-a privacy statement, tests. Whether an imprint is reachable or usage data is really
-not sold, it cannot see. For that, the ticks with evidence links in `GLASSBOX.md` count.
+a privacy statement, tests. For criterion 5 it looks for a public statement in your README:
+that the software is free to use, and that usage data is not sold (or not collected at all,
+for example because it runs offline). Whether that is true, it cannot see. Where it finds nothing,
+the ticks with evidence links in `GLASSBOX.md` count.
 
 ## The checklist
 

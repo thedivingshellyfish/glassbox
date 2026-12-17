@@ -70,10 +70,16 @@ git clone https://github.com/thedivingshellyfish/glassbox
 glassbox/tools/glassbox-check.sh path/to/your-project
 ```
 
+Noch keine `GLASSBOX.md`? Hänge `--init de` (Deutsch) oder `--init` (Englisch) an, und der Check schreibt
+einen Entwurf: die Checkliste mit Haken und Nachweis-Link für alles, was er gefunden hat. Datum, Name und
+Stufe bleiben offen für dich, denn nur du kannst dafür einstehen. Eine vorhandene Datei wird nie überschrieben.
+
 Eine Maschine sieht nur, ob ein Nachweis da ist, nicht, ob er stimmt.
 Sie findet eine Lizenz, `CITATION.cff` mit ORCID, eine Zenodo-DOI, eine KI-Offenlegung,
-eine Datenschutzerklärung, Tests. Ob ein Impressum erreichbar ist oder Nutzungsdaten wirklich
-nicht verkauft werden, sieht sie nicht. Dafür zählen die Haken mit Nachweis-Links in der `GLASSBOX.md`.
+eine Datenschutzerklärung, Tests. Für Kriterium 5 sucht sie eine öffentliche Aussage in deiner README:
+dass die Software kostenlos ist und Nutzungsdaten nicht verkauft werden (oder gar nicht erst anfallen,
+etwa weil sie offline läuft). Ob das stimmt, sieht sie nicht. Wo sie nichts findet,
+zählen die Haken mit Nachweis-Links in der `GLASSBOX.md`.
 
 ## Die Checkliste
 

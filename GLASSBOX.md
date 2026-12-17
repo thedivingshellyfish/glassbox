@@ -26,7 +26,7 @@ The levels build on each other: Plus includes Maxim, Excellent includes Plus.
 - [x] **4. Free licences:** code and content are under a free licence.\
   Evidence: code [MIT](LICENSE), content [CC0 1.0](LICENSE-CONTENT.md)
 - [x] **5. No paywall, no data trading:** free to use, usage data is not sold or monetised.\
-  Evidence: [privacy statement](https://thedivingshellyfish.github.io/glassbox/imprint/#privacy): no cookies, no tracking, no analytics
+  Evidence: stated in the [README](README.md); [privacy statement](https://thedivingshellyfish.github.io/glassbox/imprint/#privacy): no cookies, no tracking, no analytics
 
 ## Plus – Maxim and
 

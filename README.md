@@ -10,6 +10,8 @@ Glass Box is an open set of criteria (with badge levels) for software that is bu
 
 AI is already a black box. If the code created with it is proprietary as well, the result is a **double black box**: nobody can trace what the code does or how it works. That is an open door for hacks and data misuse.
 
+Glass Box is free to use, with no paywall. The website has no tracking and no cookies: it collects no data, so none can be sold.
+
 - Website: <https://thedivingshellyfish.github.io/glassbox/>
 - Criteria: <https://thedivingshellyfish.github.io/glassbox/criteria/> · source: [`content/en/criteria.md`](content/en/criteria.md)
 - Manifesto: <https://thedivingshellyfish.github.io/glassbox/manifesto/> · source: [`content/en/manifesto.md`](content/en/manifesto.md)
@@ -84,6 +86,8 @@ Ideas, criticism and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTI
 Glass Box ist ein offener Kriterienkatalog (mit Badge-Stufen) für Software, die mit generativer KI entsteht, und ein Manifest dazu, warum solche Software offen, nachvollziehbar und gemeinwohlorientiert sein sollte.
 
 KI ist bereits eine Blackbox. Ist der Code, der mit ihr entsteht, dazu noch proprietär, entsteht eine **doppelte Blackbox**: Niemand kann nachvollziehen, was der Code tut und wie er funktioniert. Das ist ein Einfallstor für Hacks und Datenmissbrauch.
+
+Glass Box ist kostenlos, ohne Bezahlschranke. Die Website hat kein Tracking und keine Cookies: Sie erhebt keine Daten, also können auch keine verkauft werden.
 
 - Website: <https://thedivingshellyfish.github.io/glassbox/de/>
 - Kriterien: <https://thedivingshellyfish.github.io/glassbox/de/kriterien/> · Quelle: [`content/de/kriterien.md`](content/de/kriterien.md)
