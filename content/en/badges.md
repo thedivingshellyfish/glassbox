@@ -35,6 +35,45 @@ your README. You can also copy the SVG file into your own repository.
 Example: Glass Box checks itself in its own
 [GLASSBOX.md](https://github.com/thedivingshellyfish/glassbox/blob/main/GLASSBOX.md).
 
+## Check automatically
+
+The Glass Box check looks at your repository and works out the level it shows.
+It does not hand out badges by itself: it checks that the level in your `GLASSBOX.md`
+is backed by the repository. If the file claims more, the check fails and says what is missing.
+It needs only bash, git and grep.
+
+On GitHub, add the file `.github/workflows/glassbox.yml`:
+
+```yaml
+name: Glass Box check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: thedivingshellyfish/glassbox@main
+```
+
+The result appears in the summary of each run. Once Glass Box has a release,
+use its tag instead of `main`, so the check cannot change without you noticing.
+
+Locally, on Codeberg, GitLab or any other server:
+
+```sh
+git clone https://github.com/thedivingshellyfish/glassbox
+glassbox/tools/glassbox-check.sh path/to/your-project
+```
+
+A machine can only see whether evidence is there, not whether it is true.
+It finds a licence, `CITATION.cff` with an ORCID, a Zenodo DOI, an AI disclosure,
+a privacy statement, tests. Whether an imprint is reachable or usage data is really
+not sold, it cannot see. For that, the ticks with evidence links in `GLASSBOX.md` count.
+
 ## The checklist
 
 {{< checklist >}}

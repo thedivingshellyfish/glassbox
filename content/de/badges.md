@@ -36,6 +36,45 @@ README liest. Du kannst die SVG-Datei auch in dein eigenes Repository kopieren.
 Beispiel: Glass Box prüft sich selbst in seiner eigenen
 [GLASSBOX.md](https://github.com/thedivingshellyfish/glassbox/blob/main/GLASSBOX.md).
 
+## Automatisch prüfen
+
+Der Glass-Box-Check schaut sich dein Repository an und ermittelt die Stufe, die es belegt.
+Er vergibt Badges nicht von selbst, sondern prüft, ob die Stufe in deiner `GLASSBOX.md`
+vom Repository gedeckt ist. Behauptet die Datei mehr, schlägt der Check fehl und sagt, was fehlt.
+Er braucht nur bash, git und grep.
+
+Auf GitHub legst du die Datei `.github/workflows/glassbox.yml` an:
+
+```yaml
+name: Glass Box check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: thedivingshellyfish/glassbox@main
+```
+
+Das Ergebnis steht in der Zusammenfassung jedes Laufs. Sobald Glass Box ein Release hat,
+nimm dessen Tag statt `main`, damit sich der Check nicht unbemerkt ändert.
+
+Lokal, auf Codeberg, GitLab oder jedem anderen Server:
+
+```sh
+git clone https://github.com/thedivingshellyfish/glassbox
+glassbox/tools/glassbox-check.sh path/to/your-project
+```
+
+Eine Maschine sieht nur, ob ein Nachweis da ist, nicht, ob er stimmt.
+Sie findet eine Lizenz, `CITATION.cff` mit ORCID, eine Zenodo-DOI, eine KI-Offenlegung,
+eine Datenschutzerklärung, Tests. Ob ein Impressum erreichbar ist oder Nutzungsdaten wirklich
+nicht verkauft werden, sieht sie nicht. Dafür zählen die Haken mit Nachweis-Links in der `GLASSBOX.md`.
+
 ## Die Checkliste
 
 {{< checklist >}}

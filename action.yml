@@ -1,0 +1,28 @@
+# Glass Box check as a GitHub Action. The check itself is tools/glassbox-check.sh
+# and runs anywhere with bash, git and grep.
+name: Glass Box check
+description: Checks a repository against the Glass Box criteria and the level its GLASSBOX.md claims.
+author: Glass Box contributors
+branding:
+  icon: box
+  color: blue
+inputs:
+  path:
+    description: Directory of the repository to check
+    default: "."
+  svg:
+    description: Optional file name; the badge of the level reached is written there
+    default: ""
+outputs:
+  level:
+    description: "Level reached: maxim, plus, excellent or none"
+    value: ${{ steps.check.outputs.level }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        GB_PATH: ${{ inputs.path }}
+        GB_SVG: ${{ inputs.svg }}
+      run: bash "$GITHUB_ACTION_PATH/tools/glassbox-check.sh" "$GB_PATH" ${GB_SVG:+--svg "$GB_SVG"}

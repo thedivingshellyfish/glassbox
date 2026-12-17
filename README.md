@@ -43,7 +43,10 @@ static/icons/, favicon.svg, manifest.webmanifest   favicon and home screen app
 hugo.toml                   languages, menus, site address
 tools/setup_hugo.sh         installs the pinned Hugo version (checked by SHA-256)
 tools/make-pdf.mjs          prints all chapters as A4 PDF from the built site
+tools/glassbox-check.sh     Glass Box check: repository vs. the level in GLASSBOX.md
+action.yml                  the check as a GitHub Action
 .github/workflows/website.yml   builds site and PDFs, deploys to GitHub Pages
+.github/workflows/glassbox.yml  runs the Glass Box check on this repository
 ```
 
 **Edit a text:** change the Markdown file in `content/en/` and its partner in `content/de/`, push – the workflow builds the website and the PDFs.
