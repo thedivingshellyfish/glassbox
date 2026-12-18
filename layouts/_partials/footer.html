@@ -1,5 +1,6 @@
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap wide">
+    <p class="foot-brand">{{ partial "logo.html" dict }} <span>Glass <b>Box</b> · {{ i18n "tagline" }}</span></p>
     <nav aria-label="{{ i18n "footer_nav" }}">
       <ul>
         {{- range site.Menus.footer }}
@@ -8,7 +9,7 @@
         <li><a href="{{ site.Params.repo }}">{{ i18n "source" }}</a></li>
       </ul>
     </nav>
-    <p>{{ i18n "licence" (dict "repo" site.Params.repo) | safeHTML }}</p>
+    <p class="licence">{{ i18n "licence" (dict "repo" site.Params.repo) | safeHTML }}</p>
     <p>{{ i18n "note" }}</p>
     <p class="print-only">{{ i18n "online" }} {{ site.Params.siteURL }}{{ strings.TrimPrefix "/" .RelPermalink }}</p>
   </div>

@@ -9,17 +9,22 @@
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{{ $s }}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ $s }}css/fonts.css">
   <link rel="stylesheet" href="{{ $s }}css/main.css">
   <script src="{{ $s }}js/theme.js"></script>
 </head>
 <body>
   <main id="main">
-    <div class="wrap hero">
-      <div class="float"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="{{ $s }}img/logo.svg#glassbox"></use></svg></div>
-      <h1>404</h1>
-      <p class="tagline">This page does not exist – even a glass box can be empty.</p>
-      <p><a href="{{ $s }}">Back to the start page</a></p>
-      <p lang="de">Diese Seite gibt es nicht. <a href="{{ $s }}de/">Zur deutschen Startseite</a></p>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>404</h1>
+          <p class="tagline">This page does not exist – even a glass box can be empty.</p>
+          <p class="actions"><a class="btn" href="{{ $s }}">Back to the start page</a>
+            <a class="btn ghost" href="{{ $s }}de/" lang="de">Zur deutschen Startseite</a></p>
+        </div>
+        <div class="float"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="{{ $s }}img/logo.svg#glassbox"></use></svg></div>
+      </section>
     </div>
   </main>
 </body>

@@ -73,7 +73,7 @@ for (const [lang, book] of Object.entries(BOOKS)) {
           <img class="qr" src="${LOCAL + book.qr}" alt="QR code: ${SITE}">
           <p>${SITE}${book.start.replace("index.html", "")}</p>
         </div>
-        <p class="note">${qs(start, ".site-footer .wrap > p").innerHTML}</p>
+        <p class="note">${qs(start, ".site-footer .licence").innerHTML}</p>
       </section>`;
 
     let chapters = "", toc = "";

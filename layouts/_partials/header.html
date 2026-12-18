@@ -1,8 +1,8 @@
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap wide">
     <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}">
       {{ partial "logo.html" dict }}
-      <span>{{ site.Title }}</span>
+      <span>Glass <b>Box</b></span>
     </a>
     <nav class="site-nav" aria-label="{{ i18n "nav" }}">
       <ul>
@@ -12,12 +12,18 @@
       </ul>
     </nav>
     <div class="tools">
-      {{- range .Translations }}
-      <a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>
-      {{- end }}
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>
-        <span class="icon" aria-hidden="true"></span>{{ i18n "theme" }}
-      </button>
+      {{- /* language: EN | DE, the current one filled */}}
+      <div class="seg" role="group" aria-label="{{ i18n "lang_group" }}">
+        {{- range .AllTranslations }}
+        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.LanguageName }}"
+          {{- if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ upper .Language.Lang }}</a>
+        {{- end }}
+      </div>
+      {{- /* colour mode: shown by js/theme.js; without JavaScript the system setting applies */}}
+      <div class="seg" id="theme-switch" role="group" aria-label="{{ i18n "theme_group" }}" hidden>
+        <button id="theme-light" type="button" aria-pressed="false" aria-label="{{ i18n "theme_light" }}"><span class="icon sun" aria-hidden="true"></span></button>
+        <button id="theme-dark" type="button" aria-pressed="false" aria-label="{{ i18n "theme_dark" }}"><span class="icon moon" aria-hidden="true"></span></button>
+      </div>
     </div>
   </div>
 </header>

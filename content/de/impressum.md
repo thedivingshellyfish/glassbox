@@ -21,8 +21,8 @@ Kriterium 1 gilt auch für diese Seite.
 ## Datenschutz
 
 **Diese Seite erhebt keine Daten.** Sie setzt keine Cookies, nutzt kein Tracking
-und keine Analyse und lädt nichts von fremden Servern. Es werden die Schriften verwendet,
-die schon auf deinem Gerät sind.
+und keine Analyse und lädt nichts von fremden Servern. Die Schrift (Atkinson Hyperlegible) kommt
+von dieser Seite selbst.
 
 Wenn du den Hell/Dunkel-Schalter benutzt, wird deine Wahl („light“ oder „dark“) im lokalen
 Speicher deines Browsers abgelegt. Sie verlässt dein Gerät nie, und du kannst sie jederzeit

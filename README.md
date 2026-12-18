@@ -33,7 +33,8 @@ layouts/                    page templates (baseof, home, single, 404)
 layouts/_partials/          head, header, footer, logo
 layouts/_shortcodes/        building blocks for Markdown: criterion, levels, level, share, todo, badge, checklist
 i18n/en.toml, i18n/de.toml  interface texts (buttons, footer)
-static/css/main.css         screen styles (light/dark via light-dark())
+static/css/fonts.css        the font, Atkinson Hyperlegible (files in static/fonts/, OFL)
+static/css/main.css         screen styles (light/dark via light-dark()), look as ClearFOSS
 static/css/print.css        print and PDF: A4, chapters, no split blocks
 static/js/theme.js          light/dark toggle (optional)
 static/js/print.js          "Print this page" button (optional)
@@ -74,6 +75,7 @@ hugo && npm install --no-save playwright && npx playwright install chromium && n
 
 - Code (HTML, CSS, JS, SVG): [MIT](LICENSE)
 - Content (texts, criteria, manifesto, PDFs, logo as artwork): [CC0 1.0](LICENSE-CONTENT.md), public domain
+- Font: Atkinson Hyperlegible by the Braille Institute, [SIL Open Font License 1.1](static/fonts/OFL.txt)
 
 ## Contributing
 
@@ -94,4 +96,4 @@ Glass Box ist kostenlos, ohne Bezahlschranke. Die Website hat kein Tracking und 
 - Manifest: <https://thedivingshellyfish.github.io/glassbox/de/manifest/> · Quelle: [`content/de/manifest.md`](content/de/manifest.md)
 - KI-Offenlegung: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
 
-Die Seite wird wie die jellyqda-Website mit Hugo gebaut: Texte liegen als Markdown in `content/de/` und `content/en/`, Kopf und Fuß gibt es nur einmal, der Workflow baut bei jedem Push Website und PDFs. Lokale Vorschau: `hugo server` (Hugo 0.152.2, siehe oben). Lizenzen: Code MIT, Inhalte CC0 1.0 (gemeinfrei).
+Die Seite wird wie die jellyqda-Website mit Hugo gebaut: Texte liegen als Markdown in `content/de/` und `content/en/`, Kopf und Fuß gibt es nur einmal, der Workflow baut bei jedem Push Website und PDFs. Lokale Vorschau: `hugo server` (Hugo 0.152.2, siehe oben). Lizenzen: Code MIT, Inhalte CC0 1.0 (gemeinfrei), Schrift Atkinson Hyperlegible unter der SIL Open Font License.

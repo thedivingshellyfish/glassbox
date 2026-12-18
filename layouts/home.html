@@ -1,14 +1,25 @@
 {{ define "main" }}
 <div class="wrap">
   <section class="hero pdf-skip" aria-labelledby="title">
+    <div class="hero-text">
+      <h1 id="title">{{ site.Title }}</h1>
+      <p class="tagline">{{ .Params.tagline }}</p>
+      <p class="lead">{{ .Params.lead }}</p>
+      {{- with .Params.actions }}
+      <p class="actions">
+        {{- range $i, $a := . }}
+        {{- with site.GetPage $a.page }}
+        <a class="btn{{ if $i }} ghost{{ end }}" href="{{ .RelPermalink }}">{{ $a.text }}</a>
+        {{- end }}
+        {{- end }}
+      </p>
+      {{- end }}
+      {{ partial "page-tools.html" . }}
+      {{- with .Params.note }}
+      <p class="draft">{{ . }}</p>
+      {{- end }}
+    </div>
     {{ partial "logo.html" (dict "class" "float") }}
-    <h1 id="title">{{ site.Title }}</h1>
-    <p class="tagline">{{ .Params.tagline }}</p>
-    {{ partial "page-tools.html" . }}
-    {{- with .Params.note }}
-    <p class="draft">{{ . }}</p>
-    {{- end }}
-    <p class="lead">{{ .Params.lead }}</p>
   </section>
   {{ .Content }}
 </div>

@@ -3,6 +3,11 @@ title: "Glass Box"
 tagline: "Keine doppelte Blackbox."
 note: "Entwurf 0.1 · offen zur Diskussion"
 lead: "Ein offener Kriterienkatalog für Software, die mit generativer KI entsteht, und ein Manifest dazu, warum solche Software offen, nachvollziehbar und gemeinwohlorientiert sein sollte."
+actions:
+  - text: "Zu den Kriterien"
+    page: "/kriterien"
+  - text: "Badges & Check"
+    page: "/badges"
 description: "Offene Kriterien und ein Manifest für Software, die mit generativer KI entsteht: offen, nachvollziehbar, gemeinwohlorientiert."
 ---
 

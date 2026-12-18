@@ -21,7 +21,8 @@ Criterion 1 applies to this site as well.
 ## Privacy
 
 **This site does not collect any data.** It sets no cookies, uses no tracking
-or analytics, and loads nothing from other servers. Fonts are the ones already on your device.
+or analytics, and loads nothing from other servers. The font (Atkinson Hyperlegible) is served
+by this site itself.
 
 If you use the light/dark switch, your choice (“light” or “dark”) is stored in your
 browser's local storage. It never leaves your device, and you can delete it with your browser data

@@ -1,6 +1,6 @@
-/* Glass Box – light/dark toggle. The only script on this site.
+/* Glass Box – light/dark switch. The only script on this site.
    Loaded in <head> so the stored choice applies before the first paint.
-   Without JavaScript the site simply follows the system setting.
+   Without JavaScript the switch stays hidden and the site follows the system setting.
    Stores one value ("light" or "dark") in localStorage, nothing else,
    and sends nothing anywhere. */
 (function () {
@@ -24,18 +24,26 @@
   if (stored === "light" || stored === "dark") root.dataset.theme = stored;
 
   document.addEventListener("DOMContentLoaded", function () {
-    var button = document.getElementById("theme-toggle");
-    if (!button) return;
+    var group = document.getElementById("theme-switch");
+    if (!group) return;
+    var buttons = { light: document.getElementById("theme-light"),
+                    dark: document.getElementById("theme-dark") };
 
-    function sync() { button.setAttribute("aria-pressed", String(current() === "dark")); }
-
-    button.hidden = false;
-    sync();
-    button.addEventListener("click", function () {
-      var next = current() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      save(next);
+    // the pressed button shows the mode in use
+    function sync() {
+      var mode = current();
+      buttons.light.setAttribute("aria-pressed", String(mode === "light"));
+      buttons.dark.setAttribute("aria-pressed", String(mode === "dark"));
+    }
+    function choose(mode) {
+      root.dataset.theme = mode;
+      save(mode);
       sync();
-    });
+    }
+
+    group.hidden = false;
+    sync();
+    buttons.light.addEventListener("click", function () { choose("light"); });
+    buttons.dark.addEventListener("click", function () { choose("dark"); });
   });
 })();

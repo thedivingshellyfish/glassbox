@@ -1,0 +1,12 @@
+/* Glass Box – fonts: Atkinson Hyperlegible, a typeface made for easy reading
+   (Braille Institute; SIL Open Font License, see fonts/OFL.txt).
+   The files are served with the site, so nothing is loaded from other servers.
+   Also used for print and the PDFs. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2) format("woff2"); }

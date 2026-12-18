@@ -3,6 +3,11 @@ title: "Glass Box"
 tagline: "No double black box."
 note: "Draft 0.1 · open for discussion"
 lead: "An open set of criteria for software that is built with generative AI, and a manifesto on why such software should be open, traceable and serve the common good."
+actions:
+  - text: "Read the criteria"
+    page: "/criteria"
+  - text: "Badges & check"
+    page: "/badges"
 description: "Open criteria and a manifesto for software built with generative AI: open, traceable, for the common good."
 ---
 

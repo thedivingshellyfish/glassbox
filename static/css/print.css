@@ -12,9 +12,9 @@
 :root, :root[data-theme] { color-scheme: light; }
 
 body {
-  /* Inter if installed (the PDFs are built with it, see the workflow),
-     otherwise the system font as on screen */
-  font-family: Inter, var(--font);
+  /* Atkinson Hyperlegible from css/fonts.css, as on screen; it is served with
+     the site, so the PDFs break their pages the same everywhere */
+  font-family: var(--font);
   font-size: 11pt;
   line-height: 1.5;
   background: #fff;
@@ -32,8 +32,19 @@ h3 { font-size: 12pt; margin: 5mm 0 1mm; }
 .float svg { width: 30mm; height: 30mm; }
 
 /* hide everything that only makes sense on screen */
-.skip-link, .site-nav, .tools, .page-tools, .theme-toggle,
+.skip-link, .site-nav, .tools, .page-tools, .actions,
 .site-footer nav, .float::after { display: none !important; }
+
+/* the deep teal bands become paper: black on white */
+.site-header, .hero, .page-head, .site-footer {
+  background: none !important; border-image: none; color: #000; position: static;
+}
+.hero { display: block; width: auto; margin: 0; }
+.hero h1, .page-head h1, .hero .tagline, .hero .lead, .brand, .brand b,
+.foot-brand, .foot-brand b, .draft { color: #000; }
+.brand svg, .foot-brand svg, .float svg { color: #0b4f55; }
+.page-head { padding: 0; margin: 0 0 4mm; }
+.draft { border-color: #999; }
 
 .site-header { border: 0; }
 .site-header .wrap { padding: 0 0 6mm; }
