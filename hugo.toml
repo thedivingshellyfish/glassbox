@@ -71,6 +71,10 @@ defaultContentLanguageInSubdir = false
   name = "Imprint & privacy"
   pageRef = "/imprint"
   weight = 20
+[[languages.en.menus.footer]]
+  name = "ClearFOSS: readable code"
+  url = "https://thedivingshellyfish.github.io/clearfoss/"
+  weight = 30
 
 [[languages.de.menus.main]]
   name = "Kriterien"
@@ -92,3 +96,7 @@ defaultContentLanguageInSubdir = false
   name = "Impressum & Datenschutz"
   pageRef = "/impressum"
   weight = 20
+[[languages.de.menus.footer]]
+  name = "ClearFOSS: lesbarer Code"
+  url = "https://thedivingshellyfish.github.io/clearfoss/"
+  weight = 30

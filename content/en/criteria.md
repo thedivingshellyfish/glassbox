@@ -18,6 +18,10 @@ There is an imprint, or a clearly reachable person or organisation who is respon
 
 {{< criterion id="c2" title="2. Open source" >}}
 The complete source code is open to read.
+
+Open code is only truly open when people can understand it. For readable code, see the
+sister project [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/).
+{.note}
 {{< /criterion >}}
 
 {{< criterion id="c3" title="3. Public repository: audit and commit trail" >}}

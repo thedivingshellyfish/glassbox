@@ -47,6 +47,12 @@ and about using these systems in the spirit of the commons.
 
 [Read the manifesto]({{< relref "manifesto" >}})
 
+## Sister project: ClearFOSS
+
+Glass Box asks whether code is open. [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/) asks whether people can understand it:
+simple guidelines for readable code, for people and as a system prompt for AI assistants,
+with its own badges. ClearFOSS itself follows the Glass Box criteria.
+
 {{< share title="Share and save" alt="QR code that opens thedivingshellyfish.github.io/glassbox" >}}
 - Scan the code to open this site on another device.
 - [Download all chapters as PDF (A4)](/pdf/glassbox-en.pdf), to read offline or to print.

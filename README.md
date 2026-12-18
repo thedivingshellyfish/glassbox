@@ -16,6 +16,7 @@ Glass Box is free to use, with no paywall. The website has no tracking and no co
 - Criteria: <https://thedivingshellyfish.github.io/glassbox/criteria/> · source: [`content/en/criteria.md`](content/en/criteria.md)
 - Manifesto: <https://thedivingshellyfish.github.io/glassbox/manifesto/> · source: [`content/en/manifesto.md`](content/en/manifesto.md)
 - How this project uses AI: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
+- Sister project: [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/), simple guidelines for readable code
 - Maintainer: Shelly Pröhl, ORCID [0009-0007-8371-9465](https://orcid.org/0009-0007-8371-9465) · how to cite: [`CITATION.cff`](CITATION.cff)
 
 > **Status:** draft 0.1, open for discussion.
@@ -95,5 +96,6 @@ Glass Box ist kostenlos, ohne Bezahlschranke. Die Website hat kein Tracking und 
 - Kriterien: <https://thedivingshellyfish.github.io/glassbox/de/kriterien/> · Quelle: [`content/de/kriterien.md`](content/de/kriterien.md)
 - Manifest: <https://thedivingshellyfish.github.io/glassbox/de/manifest/> · Quelle: [`content/de/manifest.md`](content/de/manifest.md)
 - KI-Offenlegung: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
+- Schwesterprojekt: [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/), einfache Leitlinien für lesbaren Code
 
 Die Seite wird wie die jellyqda-Website mit Hugo gebaut: Texte liegen als Markdown in `content/de/` und `content/en/`, Kopf und Fuß gibt es nur einmal, der Workflow baut bei jedem Push Website und PDFs. Lokale Vorschau: `hugo server` (Hugo 0.152.2, siehe oben). Lizenzen: Code MIT, Inhalte CC0 1.0 (gemeinfrei), Schrift Atkinson Hyperlegible unter der SIL Open Font License.

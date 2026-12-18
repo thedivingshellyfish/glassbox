@@ -18,6 +18,10 @@ Es gibt ein Impressum bzw. eine klar erreichbare, verantwortliche Person oder Or
 
 {{< criterion id="k2" title="2. Open Source" >}}
 Der vollständige Quellcode ist offen einsehbar.
+
+Freier Code ist erst wirklich offen, wenn Menschen ihn verstehen. Für lesbaren Code gibt es das
+Schwesterprojekt [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/).
+{.note}
 {{< /criterion >}}
 
 {{< criterion id="k3" title="3. Öffentliches Repository: Audit- und Commit-Trail" >}}
