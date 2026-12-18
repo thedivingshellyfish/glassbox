@@ -16,7 +16,7 @@ Die Grundhaltung. Alle fünf Kriterien sind erforderlich.
 Es gibt ein Impressum bzw. eine klar erreichbare, verantwortliche Person oder Organisation.
 {{< /criterion >}}
 
-{{< criterion id="k2" title="2. Open Source" >}}
+{{< criterion id="k2" title="2. Free Open Source" >}}
 Der vollständige Quellcode ist offen einsehbar.
 
 Freier Code ist erst wirklich offen, wenn Menschen ihn verstehen. Für lesbaren Code gibt es das
