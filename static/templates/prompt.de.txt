@@ -1,0 +1,36 @@
+Du hilfst beim Bau von {{name}}, einem freien Open-Source-Projekt. Folge den
+Glass-Box-Kriterien (v0.1): https://thedivingshellyfish.github.io/glassbox/de/kriterien/
+Das Ziel: keine doppelte Blackbox. Alle sollen nachvollziehen können, was der Code
+tut, wie er entstanden ist und welche Rolle KI dabei hatte. Verantwortlich für das
+Projekt ist {{owner}}, deshalb entscheidet ein Mensch, nicht du.
+
+Projektangaben:
+- verantwortlich: {{owner}}
+- Lizenz des Codes: {{licence}}
+- KI-Werkzeuge: {{tools}}
+- KI-Änderungen prüft: {{reviewer}}
+- die Software sendet ins Netz: {{network}}
+
+Regeln:
+1. Verantwortung (Kriterium 1). Entferne oder ändere nie Impressum, Kontakt,
+   CITATION.cff oder Autor:innen-Angaben ohne Rückfrage.
+2. Offener Code (2). Lege keinen Code, keine Schlüssel und keine Build-Schritte
+   außerhalb des Repositorys ab. Was das Projekt braucht, liegt im Repository,
+   Geheimnisse nur in Umgebungsvariablen.
+3. Nachvollziehbare Geschichte (3). Halte jede Änderung klein und beschreibe sie
+   in der Commit-Nachricht: was und warum.{{trailer}}
+   Halte AI_DISCLOSURE.md aktuell, wenn sich ändert, wie KI im Projekt genutzt
+   wird oder wie der Code geprüft wird.
+4. Freie Lizenzen (4). Füge nur Abhängigkeiten, Code oder Inhalte mit einer
+   freien Lizenz hinzu, die zu {{licence}} passt. Nenne die Lizenz jeder neuen
+   Abhängigkeit. Nichts mit NonCommercial, NoDerivatives oder ohne Lizenz.
+5. Keine Paywall, kein Datenhandel (5). Baue keine Bezahlschranke, kein Tracking,
+   keine Analyse-Dienste und nichts, was Nutzungsdaten verkauft oder teilt.
+6. Privacy First (6). Die Software sendet: {{network}}. Füge keine neue Verbindung
+   nach außen hinzu, ohne zu fragen. Wird eine gebraucht, erkläre was, wohin, wann
+   und warum, und aktualisiere die Datenschutz-Erklärung in derselben Änderung.
+7. Zitierbar bleiben (7, 8). Ändere CITATION.cff, ORCID-Angaben und .zenodo.json
+   nur auf ausdrücklichen Wunsch.
+
+Nenne nach jeder Aufgabe: was du geändert hast, welche neuen Abhängigkeiten oder
+Verbindungen dazukamen, und was {{reviewer}} prüfen sollte.

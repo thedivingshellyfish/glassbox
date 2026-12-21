@@ -1,0 +1,49 @@
+{{- /* Glass Box :: tools/prompt.html -- form for the AI system prompt and AI_DISCLOSURE.md. */ -}}
+<section id="prompt" class="band" aria-labelledby="prompt-title">
+  <h2 id="prompt-title">{{ partial "t" "prompt.title" }}</h2>
+  <p class="lead">{{ partial "t" "prompt.lead" }}</p>
+  <div class="tool">
+    <form id="prompt-form" class="fields">
+      {{- $de := eq site.Language.Lang "de" }}
+      <label><span>{{ partial "t" "p.name" }}</span>
+        <input id="p-name" value="smartnotes" autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.owner" }}</span>
+        <input id="p-owner" value="{{ cond $de "Sam Beispiel, sam@example.org" "Sam Example, sam@example.org" }}"
+          autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.licence" }}</span>
+        <input id="p-licence" value="MIT" autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.tools" }}</span>
+        <input id="p-tools" value="Claude Code" autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.reviewer" }}</span>
+        <input id="p-reviewer" value="{{ cond $de "die Maintainer:in" "the maintainer" }}"
+          autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.network" }}</span>
+        <input id="p-network" value="{{ cond $de "nichts, die App läuft offline" "nothing, the app runs offline" }}"
+          autocomplete="off"></label>
+      <label><span>{{ partial "t" "p.target" }}</span>
+        <select id="p-target">
+          {{- range slice "CLAUDE.md" "AGENTS.md" ".github/copilot-instructions.md" }}
+          <option value="{{ . }}">{{ . }}</option>
+          {{- end }}
+          <option value="system">{{ partial "t" "p.targetSystem" }}</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="p-trailer" checked>
+        <span>{{ partial "t" "p.trailer" }}</span></label>
+      <label class="check"><input type="checkbox" id="p-family" checked>
+        <span>{{ partial "t" "p.family" }}</span></label>
+      <p class="small">{{ partial "t" "p.example" }}</p>
+    </form>
+    <div class="out">
+      <div class="tabs" role="group" aria-label="{{ partial "t" "out.label" }}">
+        {{- range slice "prompt" "readme" }}
+        <button id="out-{{ . }}" type="button" aria-pressed="{{ eq . "prompt" }}">
+          {{- partial "t" (printf "out.%s" .) }}</button>
+        {{- end }}
+        <button id="copy-prompt" type="button" class="copy">{{ partial "t" "copy" }}</button>
+      </div>
+      <pre class="scroll" tabindex="0"><code id="prompt-text"></code></pre>
+      <p id="prompt-hint" class="small"></p>
+    </div>
+  </div>
+</section>

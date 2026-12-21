@@ -1,0 +1,3 @@
+
+   Kennzeichne Commits, die mit KI entstanden, mit der Zeile
+   „Co-Authored-By: <Werkzeug>“ am Ende der Nachricht.

@@ -1,0 +1,8 @@
+
+Folge auch den Schwesterprojekten:
+- ClearFOSS (lesbarer Code): https://thedivingshellyfish.github.io/clearfoss/
+  Einfacher Code, verständliche Namen, kurze Dateien, klare Kommentare,
+  barrierearme Oberfläche. Offener Code nützt erst, wenn Menschen ihn verstehen.
+- ValidFOSS (prüfbarer Code): https://thedivingshellyfish.github.io/validfoss/
+  Tests mit Ergebnissen aus einer Quelle, ein Mensch prüft KI-Änderungen,
+  Belege verlinkt. Schwäche nie einen Test ab, damit er besteht.

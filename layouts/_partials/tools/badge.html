@@ -1,0 +1,43 @@
+{{- /* Glass Box :: tools/badge.html -- pick a level and where the image comes from,
+  get the badge and its Markdown line. The badge files are in static/badges/. */ -}}
+<section id="badge" class="band alt" aria-labelledby="badge-title">
+  <h2 id="badge-title">{{ partial "t" "badge.title" }}</h2>
+  <p class="lead">{{ partial "t" "badge.lead" }}</p>
+  <div class="tool">
+    <form id="badge-form" class="fields" data-site="{{ site.Params.siteURL }}">
+      <fieldset class="levels"><legend>{{ partial "t" "b.level" }}</legend>
+        {{- range site.Data.steps }}
+        <label class="pick"><input type="radio" name="b-level" id="b-{{ . }}" value="{{ . }}"
+          {{- if eq . "plus" }} checked{{ end }}>
+          <span><b>{{ partial "t" (printf "level.%s" .) }}</b>
+            <span>{{ partial "t" (printf "b.%s" .) }}</span></span></label>
+        {{- end }}
+      </fieldset>
+      <fieldset><legend>{{ partial "t" "b.source" }}</legend>
+        {{- range slice "site" "own" "shields" }}
+        <label class="pick"><input type="radio" name="b-src" id="b-src-{{ . }}" value="{{ . }}"
+          {{- if eq . "site" }} checked{{ end }}>
+          <span>{{ partial "t" (printf "b.src.%s" .) }}</span></label>
+        {{- end }}
+      </fieldset>
+      <label><span>{{ partial "t" "b.path" }}</span>
+        <input id="b-path" value="docs/badges" autocomplete="off"></label>
+      <label><span>{{ partial "t" "b.link" }}</span>
+        <input id="b-link" value="GLASSBOX.md" autocomplete="off"></label>
+    </form>
+    <div class="out">
+      <div class="preview"><img id="badge-img" src="{{ "badges/glassbox-plus.svg" | relURL }}"
+        alt="Glass Box: Plus" height="20"></div>
+      <div class="tabs"><span>{{ partial "t" "b.md" }}</span>
+        <button id="copy-badge" type="button" class="copy">{{ partial "t" "copy" }}</button></div>
+      <pre class="scroll" tabindex="0"><code id="badge-code"></code></pre>
+      <p class="small">
+        <a id="badge-svg" href="{{ "badges/glassbox-plus.svg" | relURL }}" download>
+          {{- partial "t" "b.svg" }}</a> ·
+        <a href="{{ printf "checklist/GLASSBOX.%s.md" site.Language.Lang | relURL }}" download="GLASSBOX.md">
+          {{- partial "t" "b.checklist" }}</a> ·
+        <a href="{{ (site.GetPage "/badges").RelPermalink }}">{{ (site.GetPage "/badges").LinkTitle }}</a>
+      </p>
+    </div>
+  </div>
+</section>

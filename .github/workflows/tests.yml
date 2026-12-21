@@ -1,0 +1,18 @@
+# Runs the Glass Box tests on every push and pull request: the self-check levels and the
+# automatic check in the browser, which follows the same rules as tools/glassbox-check.sh.
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Self-check and automatic check tests
+        run: node --test tests/*.test.mjs

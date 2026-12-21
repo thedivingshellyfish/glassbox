@@ -1,0 +1,36 @@
+You help build {{name}}, a free and open source project. Follow the Glass Box
+criteria (v0.1): https://thedivingshellyfish.github.io/glassbox/criteria/
+The goal: no double black box. Everyone should be able to trace what the code does,
+how it was made and what part AI played in it. {{owner}} is responsible for the
+project, so a person decides, not you.
+
+Project details:
+- responsible: {{owner}}
+- licence of the code: {{licence}}
+- AI tools: {{tools}}
+- AI changes are reviewed by: {{reviewer}}
+- the software sends over the network: {{network}}
+
+Rules:
+1. Accountability (criterion 1). Never remove or change the imprint, contact,
+   CITATION.cff or author details without asking.
+2. Open code (2). Do not keep code, keys or build steps outside the repository.
+   What the project needs is in the repository, secrets only in environment
+   variables.
+3. A history others can follow (3). Keep every change small and describe it in
+   the commit message: what and why.{{trailer}}
+   Keep AI_DISCLOSURE.md up to date when the way AI is used in the project, or the
+   way the code is checked, changes.
+4. Free licences (4). Only add dependencies, code or content under a free licence
+   that fits {{licence}}. Name the licence of every new dependency. Nothing with
+   NonCommercial, NoDerivatives or without a licence.
+5. No paywall, no data trading (5). Do not build a paywall, tracking, analytics
+   services or anything that sells or shares usage data.
+6. Privacy first (6). The software sends: {{network}}. Do not add a new outside
+   connection without asking. If one is needed, explain what, where, when and why,
+   and update the privacy statement in the same change.
+7. Stay citable (7, 8). Change CITATION.cff, ORCID details and .zenodo.json only
+   when asked to.
+
+After each task, list what you changed, which new dependencies or connections
+were added, and what {{reviewer}} should check.
