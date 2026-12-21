@@ -1,0 +1,18 @@
+{{- /* Glass Box :: pillars.html -- the three sister projects side by side, one question each.
+  The logos are images in static/img/family/; Glass Box is marked as the current one. */ -}}
+<section id="family" class="band" aria-labelledby="family-title">
+  <h2 id="family-title">{{ partial "t" "pillars.title" }}</h2>
+  <p class="lead">{{ partial "t" "pillars.lead" }}</p>
+  <ul class="pillars">
+    {{- range site.Data.family }}
+    <li{{ if .current }} class="here"{{ end }}>
+      <img src="{{ printf "img/family/%s.svg" .id | relURL }}" alt="" width="56" height="56">
+      <h3>{{ if .url }}<a href="{{ .url }}">{{ partial "t" (printf "pillars.%s.name" .key) }}</a>
+        {{- else }}{{ partial "t" (printf "pillars.%s.name" .key) }}{{ end }}</h3>
+      <p class="ask">{{ partial "t" (printf "pillars.%s.q" .key) }}</p>
+      <p>{{ partial "t" (printf "pillars.%s.p" .key) }}</p>
+      {{- if .current }}<p class="small">{{ partial "t" "pillars.here" }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>

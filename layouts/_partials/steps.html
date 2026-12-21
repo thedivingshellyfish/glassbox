@@ -1,0 +1,17 @@
+{{- /* Glass Box :: steps.html -- "Three levels, one stance": one tile per level with its
+  badge and the criteria it needs. Texts in data/texts/, order in data/steps.json. */ -}}
+<section id="levels" class="band alt" aria-labelledby="steps-title">
+  <h2 id="steps-title">{{ partial "t" "steps.title" }}</h2>
+  <p class="lead">{{ partial "t" "steps.lead" }}</p>
+  <ol class="steps">
+    {{- range site.Data.steps }}
+    <li>
+      <img src="{{ printf "badges/glassbox-%s.svg" . | relURL }}" height="20"
+        alt="Glass Box: {{ partial "t" (printf "level.%s" .) }}">
+      <h3>{{ partial "t" (printf "steps.%s.name" .) }}</h3>
+      <p>{{ partial "t" (printf "steps.%s.p" .) }}</p>
+      <p class="vf">{{ partial "t" (printf "steps.%s.vf" .) }}</p>
+    </li>
+    {{- end }}
+  </ol>
+</section>

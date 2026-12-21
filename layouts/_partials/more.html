@@ -1,0 +1,26 @@
+{{- /* Glass Box :: more.html -- why this exists (the manifesto) and how to share and keep
+  the site: QR code, PDF of all chapters, home screen. Not part of the PDF book. */ -}}
+{{- $lang := site.Language.Lang }}
+<section id="more" class="band alt pdf-skip" aria-labelledby="more-title">
+  <div class="more">
+    <div>
+      <h2 id="more-title">{{ partial "t" "more.title" }}</h2>
+      <p>{{ partial "t" "more.p" }}</p>
+      <p><a class="btn" href="{{ (site.GetPage "/manifesto" | default (site.GetPage "/manifest")).RelPermalink }}">
+        {{- partial "t" "more.link" }}</a></p>
+    </div>
+    <div>
+      <h2 id="share">{{ partial "t" "share.title" }}</h2>
+      <div class="share">
+        <img class="qr" src="{{ printf "img/qr-%s.svg" $lang | relURL }}" width="140" height="140"
+          alt="{{ partial "t" "share.alt" }}">
+        <ul>
+          <li>{{ partial "t" "share.qr" }}</li>
+          <li><a href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">
+            {{- partial "t" "share.pdf" }}</a>, {{ partial "t" "share.pdfNote" }}</li>
+          <li>{{ partial "t" "share.home" }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

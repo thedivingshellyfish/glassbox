@@ -1,0 +1,48 @@
+/* Glass Box :: family.css -- look of the sister projects, the three levels, the level of
+   each criterion, the manifesto and sharing band, and the file name in the demo. */
+
+/* Three cards side by side; on phones one below the other. */
+.pillars { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.pillars li { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 22px; display: grid; gap: 6px; align-content: start; }
+.pillars img { border-radius: 14px; }
+.pillars h3 { margin: 8px 0 0; }
+.pillars p { margin: 0; }
+.pillars .ask { font-weight: 700; color: var(--teal); font-size: 19px; }
+/* The current project: thicker frame in the accent colour. */
+.pillars .here { border: 3px solid var(--accent); }
+.pillars .here .small { font-weight: 700; }
+
+/* File name above the demo code. */
+.demo .file { margin: 0; padding: 10px 18px 0; font-size: 13px; color: var(--muted);
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; }
+.demo pre { min-height: 330px; }
+
+/* "Three levels": one tile per level, with its badge. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.steps li { background: var(--card); border-radius: 12px; padding: 18px 20px;
+  border-top: 6px solid var(--teal); display: grid; gap: 6px; align-content: start; }
+.steps h3 { margin: 0; }
+.steps p { margin: 0; }
+.steps .vf { font-size: 14px; color: var(--muted); font-weight: 700; }
+.steps img { justify-self: start; }
+
+/* The level of a criterion, as a small label above its rule. */
+.lvl { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 99px;
+  border: 1.5px solid var(--teal); color: var(--teal); font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; }
+
+/* Manifesto and sharing: two columns, one below the other on phones. */
+.more { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.more h2 { font-size: clamp(24px, 3vw, 32px); }
+.share { display: flex; gap: 20px; align-items: flex-start; }
+.share ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.qr { background: #fff; padding: 8px; border-radius: 8px; flex: none; }
+@media (max-width: 480px) {
+  .share { flex-direction: column; }
+}
+
+/* First step under each criterion. */
+.criteria .start { border-left: 4px solid var(--accent); padding-left: 12px; }

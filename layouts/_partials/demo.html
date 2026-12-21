@@ -1,0 +1,28 @@
+{{- /* Glass Box :: demo.html -- the hero card: a closed README (black box) next to the same
+  project as a Glass Box, with evidence for each criterion. Both versions are on the page;
+  demo.js shows one at a time. Without JavaScript the Glass Box version stays visible. */ -}}
+<figure class="demo">
+  <div class="bar">
+    <span>{{ partial "t" "demo.name" }}</span>
+    <div class="toggle" role="group" aria-label="{{ partial "t" "demo.label" }}">
+      {{- range slice "before" "after" }}
+      <button id="demo-{{ . }}" type="button" aria-controls="demo-{{ . }}-code"
+        aria-pressed="{{ eq . "after" }}">{{ partial "t" (printf "demo.%s" .) }}</button>
+      {{- end }}
+    </div>
+  </div>
+  {{- range slice "before" "after" }}
+  {{- $version := index (index site.Data.demo site.Language.Lang) . }}
+  <div id="demo-{{ . }}-code"{{ if eq . "before" }} hidden{{ end }}>
+    <p class="file">{{ $version.file }}</p>
+    <pre tabindex="0"><code>{{ $version.code }}</code></pre>
+    <ul class="notes">
+      {{- $class := cond (eq . "before") "bad" "" }}
+      {{- range partial "t" (printf "demo.notes.%s" .) }}
+      <li{{ with $class }} class="{{ . }}"{{ end }}>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  <figcaption>{{ partial "t" "demo.caption" }}</figcaption>
+</figure>
