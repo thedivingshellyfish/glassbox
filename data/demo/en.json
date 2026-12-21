@@ -1,0 +1,10 @@
+{
+ "before": {
+  "file": "README.md",
+  "code": "# SmartNotes\n\nThe smart AI app for your notes.\n\n- Licence: all rights reserved\n- Source code: on request\n- Price: 9.99 € a month\n\n# Who built this, and how?\n# What happens to my notes?\n# Nobody can look it up."
+ },
+ "after": {
+  "file": "README.md",
+  "code": "# SmartNotes\n\n[![Glass Box: Plus](glassbox-plus.svg)](GLASSBOX.md)\n\n- 1 Responsible: Sam Example (imprint)\n- 2 Source code: this repository\n- 3 AI use: AI_DISCLOSURE.md, with a reflection;\n    Sam reads every AI change, tests run on every push\n- 4 Licence: MIT, content CC BY 4.0\n- 5 Free to use. Usage data is not sold.\n- 6 Privacy: works offline, sends nothing\n- 7 ORCID: 0000-0002-1825-0097\n- 8 Releases on Zenodo: DOI 10.5281/zenodo.1234567"
+ }
+}

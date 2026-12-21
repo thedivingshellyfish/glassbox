@@ -1,0 +1,74 @@
+[
+ {
+  "id": "1", "level": "Maxim",
+  "name": "Imprint and accountability",
+  "rec": "There is an imprint, or a clearly reachable person or organisation who is responsible.",
+  "why": "Open code without a sender is a black box too: nobody knows whom to ask, whom to report a bug to, or whom to trust.",
+  "bad": "# README\nBuilt by a team of enthusiasts.",
+  "good": "# CITATION.cff\nauthors:\n  - family-names: Example\n    given-names: Sam\n# and in the README: ## Contact",
+  "start": "Add a CITATION.cff with your name, or a section “Contact” in the README."
+ },
+ {
+  "id": "2", "level": "Maxim",
+  "name": "Free open source",
+  "rec": "The complete source code is open to read, not just part of it.",
+  "why": "What you cannot read, you cannot check. Free code is only truly open when people can understand it too; that is what ClearFOSS is for.",
+  "bad": "Source code: on request\n# or: only the app, the server side stays secret",
+  "good": "All the code is here in the repository,\nincluding the build and deploy scripts.",
+  "start": "Check whether someone could build your project from the repository alone."
+ },
+ {
+  "id": "3", "level": "Maxim",
+  "name": "Public repository with AI disclosure",
+  "rec": "The code is in a public repository whose history can be followed. This includes: disclosing that and how AI was used, a short reflection, and saying how the code is checked.",
+  "why": "AI and proprietary code together make a double black box. Open code makes an audit possible but does not guarantee one, so how it is checked belongs to it.",
+  "bad": "git log\n  “final”  “final2”  “fix”\n# AI use: not mentioned anywhere",
+  "good": "# AI_DISCLOSURE.md\n## What was made with AI\n## How the project is checked\n## Reflection\n# commits: Co-Authored-By: <tool>",
+  "start": "Make an AI_DISCLOSURE.md below and put it in your repository."
+ },
+ {
+  "id": "4", "level": "Maxim",
+  "name": "Free licences",
+  "rec": "Code and content are under a free licence, for example MIT, GPL, CC0, CC BY or CC BY-SA.",
+  "why": "Without a licence nobody may reuse the code, even when it is public. “Non-commercial” is not free.",
+  "bad": "All rights reserved.\n# or: CC BY-NC (non-commercial)",
+  "good": "LICENSE              MIT\nLICENSE-CONTENT.md   CC0 1.0",
+  "start": "Pick a licence on choosealicense.com and put it as LICENSE in the top folder."
+ },
+ {
+  "id": "5", "level": "Maxim",
+  "name": "No paywall, no data trading",
+  "rec": "The software can be used freely, without a paywall, and usage data is not sold or monetised.",
+  "why": "Donations, funding and paid maintainer work are welcome, as long as the software and the data stay free. Say it publicly, so you can be held to it.",
+  "bad": "Free trial, then 9.99 € a month.\nWe share data with selected partners.",
+  "good": "## Cost and data\nFree to use, no paywall.\nUsage data is not sold,\nthere is no tracking.",
+  "start": "Write two sentences in your README: that the software is free to use, and what happens to usage data."
+ },
+ {
+  "id": "6", "level": "Plus",
+  "name": "Privacy first",
+  "rec": "It is explained that the software sends nothing over the network. If it does: what, where, when, why, and how to switch it off.",
+  "why": "What software secretly sends home is the black box that harms most. A clear statement makes it checkable.",
+  "bad": "We take your privacy seriously.",
+  "good": "## Privacy\nThe app sends nothing over the network.\nException: an update check at github.com,\nonce a week, can be switched off in settings.",
+  "start": "List every outside connection your software makes. None? Write exactly that."
+ },
+ {
+  "id": "7", "level": "Excellent",
+  "name": "ORCID",
+  "rec": "The person responsible can be identified through ORCID, an open, persistent identifier for people in research.",
+  "why": "Names are not unique and they change. An ORCID stays and links the project to the person responsible.",
+  "bad": "authors:\n  - name: Sam",
+  "good": "authors:\n  - family-names: Example\n    given-names: Sam\n    orcid: https://orcid.org/0000-0002-1825-0097",
+  "start": "Register for free at orcid.org and put the identifier in CITATION.cff."
+ },
+ {
+  "id": "8", "level": "Excellent",
+  "name": "Zenodo",
+  "rec": "Releases are archived on Zenodo with a DOI.",
+  "why": "A DOI makes the project citable and shows whether it is maintained. Even if the repository disappears, the archive stays.",
+  "bad": "Releases: none\n# How to cite: “see GitHub”",
+  "good": "# README\n[![DOI](zenodo.svg)](https://doi.org/10.5281/zenodo.1234567)\n# every release archived automatically",
+  "start": "Connect your GitHub account to Zenodo, switch the repository on and make a release."
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "before": {
+  "file": "README.md",
+  "code": "# SmartNotes\n\nDie smarte KI-App für deine Notizen.\n\n- Lizenz: alle Rechte vorbehalten\n- Quellcode: auf Anfrage\n- Preis: 9,99 € im Monat\n\n# Wer hat das gebaut, und wie?\n# Was passiert mit meinen Notizen?\n# Niemand kann es nachsehen."
+ },
+ "after": {
+  "file": "README.md",
+  "code": "# SmartNotes\n\n[![Glass Box: Plus](glassbox-plus.svg)](GLASSBOX.md)\n\n- 1 Verantwortlich: Sam Beispiel (Impressum)\n- 2 Quellcode: dieses Repository\n- 3 KI-Einsatz: AI_DISCLOSURE.md, mit Reflexion;\n    jede KI-Änderung liest Sam, Tests laufen bei jedem Push\n- 4 Lizenz: MIT, Inhalte CC BY 4.0\n- 5 Kostenlos. Nutzungsdaten werden nicht verkauft.\n- 6 Datenschutz: läuft offline, sendet nichts\n- 7 ORCID: 0000-0002-1825-0097\n- 8 Releases auf Zenodo: DOI 10.5281/zenodo.1234567"
+ }
+}

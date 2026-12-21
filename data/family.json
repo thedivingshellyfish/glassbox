@@ -1,0 +1,5 @@
+[
+ { "id": "glassbox", "key": "gb", "current": true },
+ { "id": "clearfoss", "key": "cf", "url": "https://thedivingshellyfish.github.io/clearfoss/" },
+ { "id": "validfoss", "key": "vf", "url": "https://thedivingshellyfish.github.io/validfoss/" }
+]

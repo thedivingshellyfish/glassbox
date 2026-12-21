@@ -1,0 +1,20 @@
+{
+ "questions": [
+  { "id": "k1", "label": "1" },
+  { "id": "k2", "label": "2" },
+  { "id": "k3", "label": "3" },
+  { "id": "ai", "label": "3a" },
+  { "id": "eth", "label": "3b" },
+  { "id": "chk", "label": "3c" },
+  { "id": "k4", "label": "4" },
+  { "id": "k5", "label": "5" },
+  { "id": "k6", "label": "6" },
+  { "id": "k7", "label": "7" },
+  { "id": "k8", "label": "8" },
+  { "id": "gb", "labelKey": "q.setup", "answers": ["yes", "no"] }
+ ],
+ "sample": {
+  "k1": "yes", "k2": "yes", "k3": "yes", "ai": "yes", "eth": "mostly", "chk": "yes",
+  "k4": "yes", "k5": "yes", "k6": "no", "k7": "yes", "k8": "no", "gb": "no"
+ }
+}
