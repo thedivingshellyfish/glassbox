@@ -25,7 +25,10 @@ Every change is reviewed before it is pushed, and the full history is public in 
 - Manual review of every change before it is published.
 - Colour contrast checked against WCAG 2.2, level AA, in light and dark mode.
 - Keyboard navigation and screen sizes from phone to desktop tested by hand.
-- Few moving parts: Hugo turns Markdown into plain HTML, no JavaScript frameworks,
+- Automated tests on every push for the self-check and the automatic check in the browser,
+  which uses the same rules as `tools/glassbox-check.sh`.
+- Accessibility checked with axe-core (WCAG 2.0 A and AA), in English and German, light and dark mode.
+- Few moving parts: Hugo turns Markdown into plain HTML, small JavaScript modules without frameworks,
   no external resources.
 
 ## Reflection

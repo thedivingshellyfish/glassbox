@@ -25,7 +25,10 @@ Jede Änderung wird vor dem Push geprüft, und die gesamte Geschichte ist öffen
 - Manuelle Durchsicht jeder Änderung vor der Veröffentlichung.
 - Farbkontraste geprüft nach WCAG 2.2, Stufe AA, im hellen und dunklen Modus.
 - Tastaturbedienung und Bildschirmgrößen vom Smartphone bis zum Desktop von Hand getestet.
-- Wenige bewegliche Teile: Hugo macht aus Markdown einfaches HTML, keine JavaScript-Frameworks,
+- Automatische Tests bei jedem Push für den Selbstcheck und den automatischen Check im Browser,
+  der dieselben Regeln nutzt wie `tools/glassbox-check.sh`.
+- Barrierefreiheit mit axe-core geprüft (WCAG 2.0 A und AA), auf Deutsch und Englisch, hell und dunkel.
+- Wenige bewegliche Teile: Hugo macht aus Markdown einfaches HTML, kleine JavaScript-Module ohne Frameworks,
   keine externen Ressourcen.
 
 ## Reflexion
