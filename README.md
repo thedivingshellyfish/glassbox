@@ -23,37 +23,32 @@ Glass Box is free to use, with no paywall. The website has no tracking and no co
 
 ## How the site is built
 
-With [Hugo](https://gohugo.io), like the jellyqda website: the pages are Markdown, header and footer exist only once, and the result is plain HTML, CSS and two small scripts. No JavaScript frameworks, no external resources.
+With [Hugo](https://gohugo.io), like ValidFOSS and ClearFOSS: the text pages are Markdown, the start page and its tools take their texts from `data/`, header and footer exist only once, and the result is plain HTML, CSS and small JavaScript modules. No frameworks, no external resources.
 
 ```
-content/en/, content/de/    the pages as Markdown – this is where texts are edited
-  _index.md                 start page          criteria.md / kriterien.md
-  manifesto.md / manifest.md                    ai-disclosure.md / ki-offenlegung.md
-  imprint.md / impressum.md                     badges.md (both languages)
-layouts/                    page templates (baseof, home, single, 404)
-layouts/_partials/          head, header, footer, logo
-layouts/_shortcodes/        building blocks for Markdown: criterion, levels, level, share, todo, badge, checklist
-i18n/en.toml, i18n/de.toml  interface texts (buttons, footer)
-static/css/fonts.css        the font, Atkinson Hyperlegible (files in static/fonts/, OFL)
-static/css/main.css         screen styles (light/dark via light-dark()), look as ClearFOSS
-static/css/print.css        print and PDF: A4, chapters, no split blocks
-static/js/theme.js          light/dark toggle (optional)
-static/js/print.js          "Print this page" button (optional)
-static/img/                 logo (SVG sprite), QR codes
+content/en/, content/de/    text pages as Markdown: criteria, manifesto, badges, AI disclosure, imprint
+data/texts/                 interface texts of the start page and its tools, one JSON per language
+data/criteria/, data/demo/  the eight criteria with examples, the black box / Glass Box example
+data/check.json             questions and example answers of the self-check
+layouts/home.html           start page: example, levels, sister projects, criteria, tools, manifesto
+layouts/_partials/          header, footer, sections and tools (prompt, badge, check)
+layouts/_shortcodes/        building blocks for Markdown: criterion, badge, checklist, todo
+static/css/                 base, parts, check, page, family (screen), print (A4, PDF)
+static/js/                  one small module per part; scan-evidence.js = the check in the browser
+static/templates/           system prompt and AI_DISCLOSURE.md templates, EN and DE
 static/badges/              the three level badges (SVG)
 static/checklist/           self-assessment checklist to copy, EN and DE
+tests/                      node --test tests/*.test.mjs: self-check levels and the browser check
 GLASSBOX.md                 this project's own self-assessment
-static/icons/, favicon.svg, manifest.webmanifest   favicon and home screen app
-hugo.toml                   languages, menus, site address
+CLAUDE.md, READABILITY.md   rules for AI assistants and for readable code
 tools/setup_hugo.sh         installs the pinned Hugo version (checked by SHA-256)
 tools/make-pdf.mjs          prints all chapters as A4 PDF from the built site
 tools/glassbox-check.sh     Glass Box check: repository vs. the level in GLASSBOX.md
 action.yml                  the check as a GitHub Action
-.github/workflows/website.yml   builds site and PDFs, deploys to GitHub Pages
-.github/workflows/glassbox.yml  runs the Glass Box check on this repository
+.github/workflows/          website (site, PDFs, Pages), tests, Glass Box check
 ```
 
-**Edit a text:** change the Markdown file in `content/en/` and its partner in `content/de/`, push – the workflow builds the website and the PDFs.
+**Edit a text:** change the Markdown file in `content/en/` and its partner in `content/de/`, or the start page texts in `data/texts/en.json` and `de.json`, push – the workflow builds the website and the PDFs. Run the tests with `node --test tests/*.test.mjs`.
 
 **Markdown helpers:** `{.lead}`, `{.note}` or `{.draft}` on the line under a paragraph set its style; `> …` is a highlighted box; `{{< todo "[Name]" >}}` marks a gap that still has to be filled.
 
@@ -98,4 +93,4 @@ Glass Box ist kostenlos, ohne Bezahlschranke. Die Website hat kein Tracking und 
 - KI-Offenlegung: [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
 - Schwesterprojekt: [ClearFOSS](https://thedivingshellyfish.github.io/clearfoss/), einfache Leitlinien für lesbaren Code
 
-Die Seite wird wie die jellyqda-Website mit Hugo gebaut: Texte liegen als Markdown in `content/de/` und `content/en/`, Kopf und Fuß gibt es nur einmal, der Workflow baut bei jedem Push Website und PDFs. Lokale Vorschau: `hugo server` (Hugo 0.152.2, siehe oben). Lizenzen: Code MIT, Inhalte CC0 1.0 (gemeinfrei), Schrift Atkinson Hyperlegible unter der SIL Open Font License.
+Die Seite wird wie ValidFOSS und ClearFOSS mit Hugo gebaut: Textseiten liegen als Markdown in `content/de/` und `content/en/`, die Texte der Startseite in `data/texts/`, Kopf und Fuß gibt es nur einmal, der Workflow baut bei jedem Push Website und PDFs. Lokale Vorschau: `hugo server` (Hugo 0.152.2, siehe oben). Lizenzen: Code MIT, Inhalte CC0 1.0 (gemeinfrei), Schrift Atkinson Hyperlegible unter der SIL Open Font License.
