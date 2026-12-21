@@ -1,0 +1,72 @@
+/* Glass Box :: base.css -- colours, type and page layout shared by all parts. */
+
+/* Colours: deep teal leads, warm yellow marks what matters. Both themes share one idea. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0c1a1c);
+  --ink: light-dark(#14262a, #e4f0ef);
+  --muted: light-dark(#4a5f63, #a7bdbb);
+  --teal: light-dark(#0e6b73, #6ccfd6);
+  --deep: light-dark(#0b4f55, #072a2e);
+  --alt: light-dark(#e3f2f0, #102a2c);
+  --line: light-dark(#c9dbd9, #2a4a4d);
+  --code: light-dark(#f4f8f8, #081315);
+  --accent: #f2c14e;
+  --green: #2f8f4e;
+  --yellow: #d9a400;
+  --red: #c8412f;
+  --focus: light-dark(#0b4f55, #f2c14e);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { max-width: 100%; }
+pre, code { font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; }
+pre, .scroll { overflow-x: auto; }
+code { font-size: 14px; }
+
+h1, h2, h3 { line-height: 1.08; margin: 0 0 .5em; }
+h1 { font-size: clamp(34px, 5vw, 52px); }
+h2 { font-size: clamp(28px, 3.6vw, 40px); max-width: 26ch; }
+h3 { font-size: 22px; }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.small { font-size: 14px; color: var(--muted); }
+
+/* A band is one full-width stripe of the page. Content stays within 1240px. */
+.band {
+  padding-block: clamp(32px, 5vw, 72px);
+  padding-inline: max(5vw, 16px, calc((100% - 1240px) / 2));
+}
+/* Cards take the other band colour, so they stand out on both kinds of band. */
+.band { --card: var(--alt); }
+.alt { background: var(--alt); --card: var(--bg); }
+
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* On the dark teal bands, the yellow focus ring is the one that stands out. */
+.top, .hero, .foot { --focus: #f2c14e; }
+
+/* Skip link: hidden until a keyboard user tabs to it (WCAG 2.4.1). */
+.skip { position: absolute; left: 16px; top: -60px; z-index: 10; padding: 10px 16px;
+  background: var(--accent); color: #14262a; border-radius: 8px; font-weight: 700; }
+.skip:focus { top: 12px; }
+/* Text for screen readers only, e.g. "Copied to clipboard". */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; }
+main:focus { outline: none; }
+/* Elements hidden by a script stay hidden, whatever their display rule says. */
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

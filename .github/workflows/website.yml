@@ -1,5 +1,5 @@
 # Build & deploy the website:
-#   Hugo      -> pages from content/ (Markdown) with layouts/, i18n/, static/
+#   Hugo      -> pages from content/ (Markdown) with layouts/, data/, static/
 #   PDFs      -> tools/make-pdf.mjs prints all chapters from the built site (A4)
 #   deploy    -> GitHub Pages
 #

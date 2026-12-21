@@ -1,6 +1,6 @@
-/* Glass Box – "Print this page" button.
+/* Glass Box :: print.js -- the "Print this page" button.
    Without JavaScript the button stays hidden; the browser's own
-   print command (Ctrl/Cmd + P) gives the same result via css/print.css. */
+   print command (Ctrl/Cmd + P) gives the same result through css/print.css. */
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   var button = document.getElementById("print-button");

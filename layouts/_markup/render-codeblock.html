@@ -1,0 +1,4 @@
+{{- /* Glass Box :: render-codeblock.html -- code blocks in Markdown pages.
+  tabindex="0": long lines scroll sideways, so keyboard users must be able
+  to reach the block to scroll it (WCAG 2.1.1). */ -}}
+<pre tabindex="0"><code>{{ .Inner }}</code></pre>

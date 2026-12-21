@@ -1,0 +1,106 @@
+/* Glass Box :: parts.css -- look of header, hero, tools, quiz and footer. */
+
+/* Header and hero share the deep teal ground, so the first screen reads as one. */
+.top, .hero, .foot { background: var(--deep); color: #fff; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
+  justify-content: space-between; padding-block: 14px; position: sticky; top: 0; z-index: 5; }
+/* Phones: logo and switches in one row, section links scroll sideways below.
+   The header does not stick there, so it never covers half the small screen. */
+@media (max-width: 700px) {
+  .top { position: static; padding-block: 10px; }
+  .top nav { order: 3; width: 100%; margin-inline: -12px; }
+  html { scroll-padding-top: 0; }
+}
+.brand { display: flex; gap: 10px; align-items: center; color: #fff; font-size: 22px;
+  text-decoration: none; }
+.brand b { color: #6ccfd6; }
+.brand svg { width: 32px; height: 32px; color: #6ccfd6; }
+.foot-brand svg { width: 28px; height: 28px; color: #6ccfd6; flex: none; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { flex: none; color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 6px;
+  white-space: nowrap; }
+.top nav a:hover { background: rgb(255 255 255 / .12); }
+.top nav a[aria-current=page] { text-decoration: underline 2px; text-underline-offset: 6px; }
+.ctrl { display: flex; gap: 10px; align-items: center; }
+.langs { display: flex; }
+.langs > * { border: 2px solid #6ccfd6; color: #fff; border-radius: 0; min-width: 48px; }
+.langs > :first-child { border-radius: 8px 0 0 8px; }
+.langs > :last-child { border-radius: 0 8px 8px 0; }
+.langs [aria-pressed=true], .langs [aria-current=true] { background: #6ccfd6; color: #072a2e; }
+/* EN/DE are links to the other language; they look like the mode buttons. */
+.langs a { display: grid; place-items: center; min-height: 44px; padding: 8px 14px;
+  font-size: 15px; text-decoration: none; }
+/* Sun and moon icons take the button's text colour, so they follow the pressed state. */
+.icon { display: block; width: 22px; height: 22px; background: currentColor;
+  mask: var(--shape) center / contain no-repeat;
+  -webkit-mask: var(--shape) center / contain no-repeat; }
+.sun { --shape: url(../img/sun.svg); }
+.moon { --shape: url(../img/moon.svg); }
+.modes button { display: grid; place-items: center; }
+
+.hero { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center; }
+.hero p { color: #d5ecea; max-width: 56ch; }
+.hero .tagline { color: #6ccfd6; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
+/* "Draft 0.1": a quiet dashed label. */
+.draft { display: inline-block; font-size: 14px; border: 1.5px dashed currentColor;
+  border-radius: 6px; padding: 4px 10px; }
+.hero .draft { margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 700;
+  background: var(--accent); color: #14262a; text-decoration: none; }
+.ghost { background: none; color: #fff; border: 2px solid #6ccfd6; }
+
+/* The code card in the hero: the "picture" of the page. */
+.demo { margin: 0; background: var(--code); color: var(--ink); border-radius: 12px;
+  box-shadow: 0 24px 48px rgb(0 0 0 / .35); overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.demo pre { margin: 0; padding: 16px 18px; min-height: 300px; line-height: 1.5; }
+.demo figcaption { font-size: 13px; color: var(--muted); padding: 0 18px 12px; }
+.notes { list-style: none; margin: 0; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 8px;
+  border-top: 1px solid var(--line); }
+.notes li { font-size: 14px; padding: 4px 10px; border-radius: 99px; background: var(--alt); }
+.notes .bad { background: light-dark(#fbe3df, #3a1c18); }
+
+/* Toggle buttons and tabs: pressed state is filled. */
+.toggle, .tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 14px; border-radius: 8px;
+  border: 2px solid var(--teal); background: none; color: var(--ink); cursor: pointer; }
+button[aria-pressed=true] { background: var(--teal); color: var(--bg); }
+.copy { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #14262a;
+  font-weight: 700; }
+
+/* Tools: form on the left, output on the right. */
+.tool { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start; }
+.fields { display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-weight: 700; font-size: 15px; }
+input, select { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 400; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.pick, .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.pick input, .check input, .quiz input { flex: none; min-height: auto; width: 20px; height: 20px;
+  margin-top: 3px; }
+.out pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px;
+  max-height: 520px; margin: 10px 0; white-space: pre; font-size: 13px; }
+#badge-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.preview { padding: 24px; border-radius: 10px; background: var(--code);
+  border: 1px solid var(--line); margin-bottom: 14px; }
+
+.foot p { margin: 0 0 8px; display: flex; gap: 10px; align-items: center; color: #d5ecea; }
+
+@media (max-width: 820px) {
+  .hero, .tool { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Short visible message, also read out by screen readers (role=status). */
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 20;
+  margin: 0;
+  background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 10px;
+    max-width: 90vw; }
+.toast:empty { display: none; }

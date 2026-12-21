@@ -1,23 +1,30 @@
-{{- $siteURL := site.Params.siteURL -}}
-{{- $abs := printf "%s%s" $siteURL (strings.TrimPrefix "/" .RelPermalink) -}}
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }} · {{ .Params.tagline | strings.TrimSuffix "." }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ .Description }}">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0b4f55" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#072a2e" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="{{ $abs }}">
-  {{- range .AllTranslations }}
-  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ printf "%s%s" $siteURL (strings.TrimPrefix "/" .RelPermalink) }}">
-  {{- end }}
-  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="icon" href="{{ "icons/icon-32.png" | relURL }}" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="{{ "icons/apple-touch-icon.png" | relURL }}">
-  <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
-  <meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
-  <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/print.css" | relURL }}" media="print">
-  <script src="{{ "js/theme.js" | relURL }}"></script>
-  <script src="{{ "js/print.js" | relURL }}" defer></script>
+{{- /* Glass Box :: head.html -- title, description, addresses, icons, styles and the theme
+  script. theme.js is a classic script here, so the saved colour mode applies before the
+  first paint. Absolute addresses (canonical, hreflang) use params.siteURL. */ -}}
+{{- $siteURL := site.Params.siteURL }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}Glass Box · {{ partial "t" "hero.tagline" | strings.TrimSuffix "." }}
+  {{- else }}{{ .LinkTitle }} · Glass Box{{ end }}</title>
+<meta name="description" content="{{ .Description }}">
+{{- with site.Params.searchSummary }}
+<meta name="claude:search" content="{{ . }}">
+{{- end }}
+<link rel="canonical" href="{{ $siteURL }}{{ strings.TrimPrefix "/" .RelPermalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}"
+  href="{{ $siteURL }}{{ strings.TrimPrefix "/" .RelPermalink }}">
+{{- end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "icons/icon-32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "icons/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
+<meta name="theme-color" content="#0b4f55" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#072a2e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Glass Box">
+{{- range slice "fonts" "base" "parts" "check" "page" "family" }}
+<link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
+{{- end }}
+<link rel="stylesheet" href="{{ "css/print.css" | relURL }}" media="print">
+<script src="{{ "js/theme.js" | relURL }}"></script>
+<script src="{{ "js/print.js" | relURL }}" defer></script>

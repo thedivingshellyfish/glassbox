@@ -1,6 +1,17 @@
-{{- /* Shows the checklist template of this language, from static/checklist/.
-       One source: the file people copy is the file shown here. {{< checklist >}} */ -}}
+{{- /* Glass Box :: checklist.html -- the checklist template of this language, from
+  static/checklist/. One source: the file people copy is the file shown here.
+  {{< checklist >}} */ -}}
 {{- $file := printf "static/checklist/GLASSBOX.%s.md" site.Language.Lang }}
 <div class="checklist">
-{{ readFile $file | replaceRE `^# [^\n]*\n+` "" | replaceRE `(?m)^## ` "### " | .Page.RenderString (dict "display" "block") }}
+{{- /* Ticks are shown as disabled checkboxes; each gets a name for screen readers. */}}
+{{- $box := `<input aria-label="%s"%s disabled="" type="checkbox">` }}
+{{- $open := printf $box (partial "t" "sheet.open") "" }}
+{{- $done := printf $box (partial "t" "sheet.done") ` checked=""` }}
+{{- $html := readFile $file | replaceRE `^# [^\n]*\n+` "" | replaceRE `(?m)^## ` "### "
+  | .Page.RenderString (dict "display" "block") }}
+{{- $html = replace $html `<input disabled="" type="checkbox">` $open }}
+{{- $html = replace $html `<input checked="" disabled="" type="checkbox">` $done }}
+{{- /* Code blocks scroll sideways, so keyboard users must reach them (WCAG 2.1.1). */}}
+{{- $html = replace $html `<pre><code` `<pre tabindex="0"><code` }}
+{{ $html | safeHTML }}
 </div>

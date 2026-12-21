@@ -1,4 +1,4 @@
-// Glass Box – builds the A4 PDFs from the website that Hugo has built.
+// Glass Box :: make-pdf.mjs -- builds the A4 PDFs from the website that Hugo has built.
 //
 // Runs in CI on every push (.github/workflows/website.yml), so the PDFs
 // always match the Markdown. Locally (optional), after `hugo`:
@@ -7,7 +7,8 @@
 //   node tools/make-pdf.mjs public
 //
 // Writes public/pdf/glassbox-en.pdf and public/pdf/glassbox-de.pdf.
-// Every chapter (= one page of the site) starts on a new A4 page.
+// A cover from the start page, then every text page of the site as a chapter
+// that starts on a new A4 page.
 // Splitting of blocks is prevented by css/print.css.
 
 import { chromium } from "playwright";
@@ -24,13 +25,13 @@ const BOOKS = {
   en: {
     start: "index.html", out: "pdf/glassbox-en.pdf", qr: "img/qr-en.svg",
     intro: "Introduction", contents: "Contents", page: "Page",
-    chapters: ["index.html", "criteria/index.html", "manifesto/index.html", "badges/index.html",
+    chapters: ["criteria/index.html", "manifesto/index.html", "badges/index.html",
                "ai-disclosure/index.html", "imprint/index.html"],
   },
   de: {
     start: "de/index.html", out: "pdf/glassbox-de.pdf", qr: "img/qr-de.svg",
     intro: "Einführung", contents: "Inhalt", page: "Seite",
-    chapters: ["de/index.html", "de/kriterien/index.html", "de/manifest/index.html", "de/badges/index.html",
+    chapters: ["de/kriterien/index.html", "de/manifest/index.html", "de/badges/index.html",
                "de/ki-offenlegung/index.html", "de/impressum/index.html"],
   },
 };
@@ -60,27 +61,29 @@ for (const [lang, book] of Object.entries(BOOKS)) {
   await page.evaluate(async ({ book, LOCAL, SITE }) => {
     const qs = (doc, sel) => doc.querySelector(sel);
     const start = document;
+    const intro = [...start.querySelectorAll(".hero .intro > p")]
+      .filter((p) => !p.className).map((p) => `<p class="lead">${p.innerHTML}</p>`).join("");
     const cover = `
       <section class="cover">
-        <div class="float">${qs(start, ".float").innerHTML}</div>
+        <div class="logo">${qs(start, ".brand svg").outerHTML}</div>
         <h1>Glass Box</h1>
-        <p class="tagline">${qs(start, ".tagline").textContent}</p>
-        <p class="draft">${qs(start, ".draft").textContent}</p>
-        <p class="lead">${qs(start, ".lead").innerHTML}</p>
+        <p class="tagline">${qs(start, ".hero .tagline").textContent}</p>
+        <p class="draft">${qs(start, ".hero .draft").textContent}</p>
+        ${intro}
         <h2>${book.contents}</h2>
         <ol id="toc"></ol>
         <div class="share">
           <img class="qr" src="${LOCAL + book.qr}" alt="QR code: ${SITE}">
           <p>${SITE}${book.start.replace("index.html", "")}</p>
         </div>
-        <p class="note">${qs(start, ".site-footer .licence").innerHTML}</p>
+        <p class="note">${qs(start, ".foot .licence").innerHTML}</p>
       </section>`;
 
     let chapters = "", toc = "";
     for (const [i, file] of book.chapters.entries()) {
       const url = LOCAL + file;
       const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
-      const body = qs(doc, "main .wrap");
+      const body = qs(doc, "main article");
       body.querySelectorAll(".pdf-skip").forEach((el) => el.remove());
       body.querySelectorAll("[href], [src]").forEach((el) => {
         for (const attr of ["href", "src"]) {
@@ -97,7 +100,7 @@ for (const [lang, book] of Object.entries(BOOKS)) {
       toc += `<li><a href="#${h1.id}">${h1.textContent}</a></li>`;
       chapters += `<section class="chapter">${body.innerHTML}</section>`;
     }
-    document.body.innerHTML = `<main class="wrap">${cover}${chapters}</main>`;
+    document.body.innerHTML = `<main class="prose">${cover}${chapters}</main>`;
     document.getElementById("toc").innerHTML = toc;
     await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
   }, { book, LOCAL, SITE });

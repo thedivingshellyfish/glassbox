@@ -1,4 +1,6 @@
-{{- /* The glass box. Colour comes from the CSS `color` (currentColor). */ -}}
+{{- /* Glass Box :: logo.html -- the glass box from the sprite in static/img/logo.svg.
+  Its colour comes from the CSS `color` (currentColor). In: dict with an optional class. */ -}}
 {{- if .class }}<div class="{{ .class }}">{{ end -}}
-<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="{{ "img/logo.svg#glassbox" | relURL }}"></use></svg>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64">
+  <use href="{{ "img/logo.svg#glassbox" | relURL }}"></use></svg>
 {{- if .class }}</div>{{ end -}}

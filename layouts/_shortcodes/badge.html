@@ -1,4 +1,5 @@
-{{- /* One badge with its Markdown snippet. {{< badge "maxim" "Maxim" >}} */ -}}
+{{- /* Glass Box :: badge.html -- one badge with its Markdown snippet.
+  {{< badge "maxim" "Maxim" >}} */ -}}
 {{- $slug := .Get 0 }}{{ $name := .Get 1 }}
 {{- $url := printf "%sbadges/glassbox-%s.svg" site.Params.siteURL $slug }}
 <figure class="badge-demo">

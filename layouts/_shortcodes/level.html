@@ -1,6 +1,0 @@
-{{- /* One level card: {{< level badge="Maxim" title="The basic stance" >}}Text{{< /level >}} */ -}}
-<li class="card">
-  <span class="badge">{{ .Get "badge" }}</span>
-  <h3>{{ .Get "title" }}</h3>
-  {{ .Inner | .Page.RenderString (dict "display" "block") }}
-</li>
