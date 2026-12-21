@@ -1,0 +1,36 @@
+{{- /* Glass Box :: tools/check.html -- the automatic check (GitHub, folder, this site) and
+  the self-check: one question per criterion, traffic lights, level and next step.
+  Questions and example answers in data/check.json. */ -}}
+<section id="check" class="band" aria-labelledby="check-title">
+  <h2 id="check-title">{{ partial "t" "check.title" }}</h2>
+  <p class="lead">{{ partial "t" "check.lead" }}</p>
+  <form id="scan-form" class="scan">
+    <h3>{{ partial "t" "scan.title" }}</h3>
+    <label><span>{{ partial "t" "scan.url" }}</span>
+      <input id="s-url" type="url" placeholder="https://github.com/owner/repository"
+        autocomplete="url"></label>
+    <div class="row">
+      <button id="s-go" type="submit" class="copy">{{ partial "t" "scan.go" }}</button>
+      <button id="s-self" type="button">{{ partial "t" "scan.self" }}</button>
+    </div>
+    <label><span>{{ partial "t" "scan.folder" }}</span>
+      <input id="s-folder" type="file" webkitdirectory multiple></label>
+    <p class="small">{{ partial "t" "scan.note" }}</p>
+    <p id="scan-status" role="status"></p>
+    <div id="scan-result" class="scroll"></div>
+  </form>
+  <div class="tool">
+    <form id="check-form" class="quiz">
+      <h3 class="sr-only">{{ partial "t" "quiz.title" }}</h3>
+      {{- range site.Data.check.questions }}
+      {{ partial "tools/question.html" . }}
+      {{- end }}
+    </form>
+    <aside class="result" aria-live="polite">
+      <h3 id="check-level">{{ partial "t" "level.none" }}</h3>
+      <img id="check-badge" src="{{ "badges/glassbox-plus.svg" | relURL }}" alt="" height="20" hidden>
+      <ul id="check-lights" class="lights"></ul>
+      <p id="check-next"></p>
+    </aside>
+  </div>
+</section>

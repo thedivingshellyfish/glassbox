@@ -3,8 +3,8 @@
 #   content/en, content/de   pages as Markdown (one file per page and language)
 #   layouts/                 page templates: header and footer exist only once
 #   layouts/_shortcodes/     small building blocks for the Markdown pages
-#   i18n/                    texts of the interface (menu, buttons, footer)
-#   static/                  copied as it is: CSS, JS, logo, icons, QR codes
+#   data/                    texts of the interface, criteria, self-check, demo code
+#   static/                  copied as it is: CSS, JS, logo, badges, icons, QR codes
 #
 # Preview:  hugo server            Build:  hugo --gc   (output in public/)
 # The PDFs are built by tools/make-pdf.mjs from public/ (in CI on every push).
@@ -23,6 +23,14 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
 [params]
+  version = "0.1"
+  # Short summary of the site for search in hosting platforms (meta claude:search).
+  searchSummary = """Website for Glass Box, open criteria in three levels for free and open \
+source software built with AI: open code, public history, disclosed AI use, free licences, \
+no paywall and no data trading. In English and German with light and dark mode. Visitors \
+compare a closed README with an open one, browse eight criteria, build a system prompt and \
+an AI_DISCLOSURE.md, make a README badge and take a self-check with traffic lights. \
+Deep teal and white, with a glass cube logo."""
   siteURL = "https://thedivingshellyfish.github.io/glassbox/"
   repo = "https://github.com/thedivingshellyfish/glassbox"
 
@@ -50,17 +58,14 @@ defaultContentLanguageInSubdir = false
   [languages.de.params]
     pdf = "pdf/glassbox-de.pdf"
 
-# Menus: "main" in the header, "footer" at the bottom of every page
-[[languages.en.menus.main]]
-  name = "Criteria"
-  pageRef = "/criteria"
-  weight = 10
+# Menus: "main" in the header (after the start page sections), "footer" at the bottom.
+# The full criteria page is linked from the criteria section of the start page.
 [[languages.en.menus.main]]
   name = "Manifesto"
   pageRef = "/manifesto"
   weight = 20
 [[languages.en.menus.main]]
-  name = "Badges"
+  name = "Checklist"
   pageRef = "/badges"
   weight = 30
 [[languages.en.menus.footer]]
@@ -71,21 +76,13 @@ defaultContentLanguageInSubdir = false
   name = "Imprint & privacy"
   pageRef = "/imprint"
   weight = 20
-[[languages.en.menus.footer]]
-  name = "ClearFOSS: readable code"
-  url = "https://thedivingshellyfish.github.io/clearfoss/"
-  weight = 30
 
-[[languages.de.menus.main]]
-  name = "Kriterien"
-  pageRef = "/kriterien"
-  weight = 10
 [[languages.de.menus.main]]
   name = "Manifest"
   pageRef = "/manifest"
   weight = 20
 [[languages.de.menus.main]]
-  name = "Badges"
+  name = "Checkliste"
   pageRef = "/badges"
   weight = 30
 [[languages.de.menus.footer]]
@@ -96,7 +93,3 @@ defaultContentLanguageInSubdir = false
   name = "Impressum & Datenschutz"
   pageRef = "/impressum"
   weight = 20
-[[languages.de.menus.footer]]
-  name = "ClearFOSS: lesbarer Code"
-  url = "https://thedivingshellyfish.github.io/clearfoss/"
-  weight = 30

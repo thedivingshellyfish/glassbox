@@ -1,0 +1,20 @@
+{{- /* Glass Box :: publish-data.html -- files the scripts load, written once per build:
+  texts/<language>.json  the interface texts for the scripts, from data/texts/
+  source/<path>.txt      a copy of each text source file, for "Check this website"; as .txt,
+                         so no web server shows a copied template as a page
+  source/files.json      the list of those files
+  Images and fonts are left out: the check only reads text. */ -}}
+{{- range $lang, $texts := site.Data.texts }}
+  {{- (resources.FromString (printf "texts/%s.json" $lang) (jsonify $texts)).Publish }}
+{{- end }}
+{{- $files := slice "hugo.toml" "README.md" "GLASSBOX.md" "AI_DISCLOSURE.md" "CLAUDE.md"
+  "READABILITY.md" "CITATION.cff" "CONTRIBUTING.md" "CODE_OF_CONDUCT.md" "LICENSE"
+  "LICENSE-CONTENT.md" "action.yml" }}
+{{- range slice "layouts" "content" "data" "static/js" "static/css" "static/templates"
+  "static/checklist" "tests" ".github/workflows" "tools" }}
+  {{- range partial "files-in.html" . }}{{ $files = $files | append . }}{{ end }}
+{{- end }}
+{{- range $files }}
+  {{- (resources.FromString (printf "source/%s.txt" .) (readFile .)).Publish }}
+{{- end }}
+{{- (resources.FromString "source/files.json" (jsonify $files)).Publish }}

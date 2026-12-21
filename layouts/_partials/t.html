@@ -1,0 +1,3 @@
+{{- /* Glass Box :: t.html -- one interface text in the page language.
+  In: a key such as "hero.title". Out: the text from data/texts/<language>.json. */ -}}
+{{- return index (index site.Data.texts site.Language.Lang) . -}}

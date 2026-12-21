@@ -1,94 +1,46 @@
-/* Glass Box – print and PDF (A4)
-   Loaded with media="print". Goals:
-   - always light: black text on white paper, whatever the screen mode;
-   - only the content: no navigation, buttons or animation;
-   - chapters start on a new page, blocks are never split across pages. */
+/* Glass Box :: print.css -- print and PDF (A4). Loaded with media="print".
+   Always light: black text on white paper, whatever the screen mode.
+   Only the content: no navigation, buttons or tools.
+   Chapters start on a new page, blocks are never split across pages. */
 
-@page {
-  size: A4;
-  margin: 20mm 18mm 22mm;
-}
+@page { size: A4; margin: 20mm 18mm 22mm; }
 
 :root, :root[data-theme] { color-scheme: light; }
-
-body {
-  /* Atkinson Hyperlegible from css/fonts.css, as on screen; it is served with
-     the site, so the PDFs break their pages the same everywhere */
-  font-family: var(--font);
-  font-size: 11pt;
-  line-height: 1.5;
-  background: #fff;
-  color: #000;
-  display: block;
-}
-
-.wrap { width: auto; max-width: none; margin: 0; }
+body { font-size: 11pt; line-height: 1.5; background: #fff; color: #000; }
 
 h1 { font-size: 24pt; margin-bottom: 4mm; }
-h2 { font-size: 15pt; margin: 7mm 0 2mm; }
+h2 { font-size: 15pt; margin: 7mm 0 2mm; max-width: none; }
 h3 { font-size: 12pt; margin: 5mm 0 1mm; }
 .lead, .manifesto p { font-size: 12pt; }
-.hero { padding: 0; }
-.float svg { width: 30mm; height: 30mm; }
 
-/* hide everything that only makes sense on screen */
-.skip-link, .site-nav, .tools, .page-tools, .actions,
-.site-footer nav, .float::after { display: none !important; }
+/* Everything that only makes sense on screen. */
+.skip, .top nav, .ctrl, .page-tools, .actions, .toc, .toast, .foot nav,
+.pdf-skip { display: none !important; }
 
-/* the deep teal bands become paper: black on white */
-.site-header, .hero, .page-head, .site-footer {
-  background: none !important; border-image: none; color: #000; position: static;
-}
-.hero { display: block; width: auto; margin: 0; }
-.hero h1, .page-head h1, .hero .tagline, .hero .lead, .brand, .brand b,
-.foot-brand, .foot-brand b, .draft { color: #000; }
-.brand svg, .foot-brand svg, .float svg { color: #0b4f55; }
-.page-head { padding: 0; margin: 0 0 4mm; }
-.draft { border-color: #999; }
+/* The deep teal bands become paper. */
+.top, .hero, .foot { background: none !important; color: #000; position: static; }
+.band { padding: 0; }
+.prose { max-width: none; padding: 0; }
+.brand, .brand b, .foot p, .tagline, .draft { color: #000; }
+.brand svg, .foot svg, .cover svg { color: #0b4f55; }
+.top { padding: 0 0 6mm; }
+.foot .print-only { display: block; }
 
-.site-header { border: 0; }
-.site-header .wrap { padding: 0 0 6mm; }
-.brand { min-height: 0; }
-
-.float svg { animation: none; filter: none; }
-.print-only { display: block; }
-
-/* links: dark, and external targets written out */
+/* Links: dark, and external targets written out. */
 a { color: #000; }
-main a[href^="http"]::after {
-  content: " (" attr(href) ")";
-  font-size: .85em; color: #444; word-break: break-all;
-}
+main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #444;
+  word-break: break-all; }
 
-/* headings stay with what follows; nothing is split */
-h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+/* Headings stay with what follows; nothing is split. */
+h1, h2, h3 { break-after: avoid; }
 p, li, blockquote { orphans: 3; widows: 3; }
-.block, .card, .callout, main blockquote, .share, ul, figure, img, svg, pre,
-p, li {   /* a paragraph is never split: no single words on a new page */
-  break-inside: avoid; page-break-inside: avoid;
-}
+.block, .card, .note, blockquote, .share, ul, figure, img, svg, pre, p, li {
+  break-inside: avoid; }
 
-/* chapters (PDF book and long pages): each starts on a new page */
-.chapter { break-before: page; page-break-before: always; }
-.cover   { break-after: page;  page-break-after: always; }
-
-.levels { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-.card { padding: 3mm 4mm; }
-.card p { line-height: 1.4; }
-.callout, main blockquote { padding: 3mm 5mm; margin: 4mm 0; }
-.card, .callout, main blockquote { background: #fff; border-color: #999; }
-.badge { color: #000; }
-.placeholder { background: none; border-bottom: 1px dashed #000; }
-
-.site-footer { margin-top: 8mm; border-top: 1px solid #999; color: #333; font-size: 9pt; }
-
-/* PDF cover page (tools/make-pdf.mjs) */
-.cover { text-align: center; padding-top: 15mm; }
-.cover .lead, .cover ol, .cover h2 { text-align: start; }
-.cover .float svg { width: 38mm; height: 38mm; color: #0b6575; }
-.cover .share { justify-content: center; margin-top: 8mm; }
-.cover .qr { width: 32mm; height: 32mm; }
-.cover a::after { content: none !important; }
-
-/* badges page: code snippets wrap instead of running off the page */
-pre { border: 1px solid #999; }
+/* Chapters of the PDF book: each starts on a new page. */
+.chapter { break-before: page; }
+.cover { break-after: page; }
+.cover .logo svg { width: 30mm; height: 30mm; }
+.cover .share { display: flex; gap: 6mm; align-items: center; }
+.cover .qr { width: 30mm; height: 30mm; }
+.prose pre, .prose blockquote, .block, .badge-demo { background: #fff; border-color: #999; }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Glass Box">
+<title>Glass Box</title>
+<rect width="64" height="64" rx="14" fill="#0b4f55"/>
+<g transform="translate(10 10) scale(0.69)" color="#6ccfd6">
+    <path d="M38.2 36.1V6M38.2 36.1 8.7 44.1M38.2 36.1 55.3 50" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-opacity=".45" stroke-linecap="round"/>
+    <circle cx="41" cy="36" r="6" fill="currentColor"/>
+    <path d="M8.7 14 38.2 6 55.3 19.9 25.8 27.9Z" fill="currentColor" fill-opacity=".3"/>
+    <path d="M8.7 14 25.8 27.9V58L8.7 44.1Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M25.8 27.9 55.3 19.9V50L25.8 58Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M38.2 6 55.3 19.9V50L25.8 58 8.7 44.1V14ZM8.7 14 25.8 27.9 55.3 19.9M25.8 27.9V58"
+          fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+</svg>

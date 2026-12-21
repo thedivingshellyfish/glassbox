@@ -1,29 +1,33 @@
-<header class="site-header">
-  <div class="wrap wide">
-    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}">
-      {{ partial "logo.html" dict }}
-      <span>Glass <b>Box</b></span>
-    </a>
-    <nav class="site-nav" aria-label="{{ i18n "nav" }}">
-      <ul>
-        {{- range site.Menus.main }}
-        <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
-        {{- end }}
-      </ul>
-    </nav>
-    <div class="tools">
-      {{- /* language: EN | DE, the current one filled */}}
-      <div class="seg" role="group" aria-label="{{ i18n "lang_group" }}">
-        {{- range .AllTranslations }}
-        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.LanguageName }}"
-          {{- if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ upper .Language.Lang }}</a>
-        {{- end }}
-      </div>
-      {{- /* colour mode: shown by js/theme.js; without JavaScript the system setting applies */}}
-      <div class="seg" id="theme-switch" role="group" aria-label="{{ i18n "theme_group" }}" hidden>
-        <button id="theme-light" type="button" aria-pressed="false" aria-label="{{ i18n "theme_light" }}"><span class="icon sun" aria-hidden="true"></span></button>
-        <button id="theme-dark" type="button" aria-pressed="false" aria-label="{{ i18n "theme_dark" }}"><span class="icon moon" aria-hidden="true"></span></button>
-      </div>
+{{- /* Glass Box :: header.html -- logo, menu, language links and colour mode buttons.
+  EN/DE are links to the same page in the other language, styled like a switch. */ -}}
+<header class="top band">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ partial "t" "home" }}">
+    {{ partial "logo.html" dict }}
+    <span>Glass <b>Box</b></span></a>
+  <nav class="scroll" aria-label="{{ partial "t" "nav.label" }}">
+    {{- /* On the start page "#prompt", elsewhere the start page's address + "#prompt". */}}
+    {{- $home := cond .IsHome "" site.Home.RelPermalink }}
+    {{- range slice "criteria" "prompt" "badge" "check" }}
+    <a href="{{ $home }}#{{ . }}">{{ partial "t" (printf "nav.%s" .) }}</a>
+    {{- end }}
+    {{- range site.Menus.main }}
+    <a href="{{ .URL }}"
+      {{- if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  <div class="ctrl">
+    <div class="langs" role="group" aria-label="{{ partial "t" "lang.label" }}">
+      {{- range .AllTranslations }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"
+        {{- if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>
+        {{- upper .Language.Lang }}</a>
+      {{- end }}
+    </div>
+    <div class="langs modes" role="group" aria-label="{{ partial "t" "theme.label" }}">
+      <button id="theme-light" type="button" aria-pressed="false"
+        aria-label="{{ partial "t" "theme.light" }}"><span class="icon sun"></span></button>
+      <button id="theme-dark" type="button" aria-pressed="false"
+        aria-label="{{ partial "t" "theme.dark" }}"><span class="icon moon"></span></button>
     </div>
   </div>
 </header>

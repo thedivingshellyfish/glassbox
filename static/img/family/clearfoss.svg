@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ClearFOSS">
+<title>ClearFOSS</title>
+<rect width="64" height="64" rx="14" fill="#0b4f55"/>
+<g transform="translate(13 13) scale(0.6)" fill="none" stroke="#6ccfd6" stroke-linecap="round">
+  <circle cx="26" cy="26" r="18" stroke-width="5"/>
+  <line x1="39.5" y1="39.5" x2="56" y2="56" stroke-width="7"/>
+  <line x1="16" y1="19" x2="33" y2="19" stroke-width="3.5"/>
+  <line x1="22" y1="26" x2="36" y2="26" stroke-width="3.5"/>
+  <line x1="16" y1="33" x2="29" y2="33" stroke-width="3.5"/>
+</g>
+</svg>

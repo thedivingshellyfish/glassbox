@@ -1,0 +1,8 @@
+
+Also follow the sister projects:
+- ClearFOSS (readable code): https://thedivingshellyfish.github.io/clearfoss/
+  Simple code, clear names, short files, clear comments, an accessible
+  interface. Open code only helps when people can understand it.
+- ValidFOSS (checkable code): https://thedivingshellyfish.github.io/validfoss/
+  Tests with results from a source, a person reviews AI changes, evidence
+  linked. Never weaken a test to make it pass.

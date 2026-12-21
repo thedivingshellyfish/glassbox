@@ -1,5 +1,5 @@
-{{- /* One criterion: heading and text as one block that is never split in print.
-       {{< criterion id="c1" title="1. Imprint and accountability" >}}Markdown{{< /criterion >}} */ -}}
+{{- /* Glass Box :: criterion.html -- one criterion: heading and text as one block that is
+  never split in print. {{< criterion id="c1" title="1. Imprint and accountability" >}}Markdown{{< /criterion >}} */ -}}
 <section class="block">
   <h3 id="{{ .Get "id" }}">{{ .Get "title" }}</h3>
   {{ .Inner | .Page.RenderString (dict "display" "block") }}

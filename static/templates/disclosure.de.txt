@@ -1,0 +1,29 @@
+# KI-Offenlegung
+
+{{name}} folgt den Glass-Box-Kriterien (v0.1), Kriterium 3:
+https://thedivingshellyfish.github.io/glassbox/de/kriterien/
+Verantwortlich: {{owner}}
+
+## Was mit KI entstand
+
+- <Teil des Projekts>: geschrieben mit {{tools}}, nach Vorgaben von {{owner}}
+- <Teil des Projekts>: ohne KI
+
+## Was bei Menschen bleibt
+
+Alle Entscheidungen: was gebaut und was veröffentlicht wird. Jede Änderung,
+die mit KI entsteht, prüft {{reviewer}}, bevor sie übernommen wird.{{trailer}}
+
+## Wie das Projekt geprüft wird
+
+- <Tests, Review, Community, Audits: was davon, und wo man es sieht>
+
+## Daten und Netzwerk
+
+Die Software sendet: {{network}}
+Lizenz des Codes: {{licence}}
+
+## Reflexion
+
+<Ein paar ehrliche Sätze: Warum nutzt du KI hier, welche Spannungen siehst du,
+was sollen andere darüber wissen?>

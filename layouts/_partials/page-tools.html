@@ -1,5 +1,8 @@
-{{- /* PDF and print, under the main heading. Not printed and not in the PDF book. */ -}}
+{{- /* Glass Box :: page-tools.html -- PDF of all chapters and "print this page".
+  Not printed and not part of the PDF book (pdf-skip). The print button is shown by
+  js/print.js; without JavaScript the browser menu prints. */ -}}
 <p class="page-tools pdf-skip">
-  <a class="pill pill-pdf" href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">{{ i18n "pdf" }}</a>
-  <button class="pill pill-print" id="print-button" type="button" hidden>{{ i18n "print" }}</button>
+  <a class="pill" href="{{ site.Language.Params.pdf | relURL }}" type="application/pdf">
+    {{- partial "t" "pdf" }}</a>
+  <button class="pill" id="print-button" type="button" hidden>{{ partial "t" "print" }}</button>
 </p>

@@ -1,0 +1,13 @@
+{{- /* Glass Box :: files-in.html -- all files inside one folder, also in its subfolders.
+  In: a folder path from the project root. Out: a list of file paths. */ -}}
+{{- $folder := . }}
+{{- $files := slice }}
+{{- range os.ReadDir $folder }}
+  {{- $path := printf "%s/%s" $folder .Name }}
+  {{- if .IsDir }}
+    {{- range partial "files-in.html" $path }}{{ $files = $files | append . }}{{ end }}
+  {{- else }}
+    {{- $files = $files | append $path }}
+  {{- end }}
+{{- end }}
+{{- return $files -}}

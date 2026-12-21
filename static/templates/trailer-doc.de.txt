@@ -1,0 +1,2 @@
+
+Commits, die mit KI entstanden, tragen die Zeile „Co-Authored-By:“ mit dem Werkzeug.

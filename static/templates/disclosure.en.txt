@@ -1,0 +1,29 @@
+# AI disclosure
+
+{{name}} follows the Glass Box criteria (v0.1), criterion 3:
+https://thedivingshellyfish.github.io/glassbox/criteria/
+Responsible: {{owner}}
+
+## What was made with AI
+
+- <part of the project>: written with {{tools}}, following {{owner}}'s instructions
+- <part of the project>: without AI
+
+## What stays with people
+
+All decisions: what is built and what is published. Every change made with AI is
+reviewed by {{reviewer}} before it is accepted.{{trailer}}
+
+## How the project is checked
+
+- <tests, review, community, audits: which of them, and where to see them>
+
+## Data and network
+
+The software sends: {{network}}
+Licence of the code: {{licence}}
+
+## Reflection
+
+<A few honest sentences: why do you use AI here, what tensions do you see,
+what should others know about it?>

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "1", "level": "Maxime",
+  "name": "Impressum und Verantwortlichkeit",
+  "rec": "Es gibt ein Impressum oder eine klar erreichbare Person oder Organisation, die verantwortlich ist.",
+  "why": "Offener Code ohne Absender ist auch eine Blackbox: Niemand weiß, wen man fragen, wem man einen Fehler melden oder wem man vertrauen soll.",
+  "bad": "# README\nGebaut von einem Team aus Enthusiasten.",
+  "good": "# CITATION.cff\nauthors:\n  - family-names: Beispiel\n    given-names: Sam\n# und in der README: ## Kontakt",
+  "start": "Leg eine CITATION.cff mit deinem Namen an, oder einen Abschnitt „Kontakt“ in der README."
+ },
+ {
+  "id": "2", "level": "Maxime",
+  "name": "Freie Open Source",
+  "rec": "Der vollständige Quellcode ist offen einsehbar, nicht nur ein Teil davon.",
+  "why": "Was man nicht lesen kann, kann man nicht prüfen. Freier Code ist erst wirklich offen, wenn Menschen ihn auch verstehen, dafür gibt es ClearFOSS.",
+  "bad": "Quellcode: auf Anfrage\n# oder: nur die App, die Server-Seite bleibt geheim",
+  "good": "Der ganze Code liegt hier im Repository,\nauch die Build- und Deploy-Skripte.",
+  "start": "Prüfe, ob jemand dein Projekt aus dem Repository allein bauen könnte."
+ },
+ {
+  "id": "3", "level": "Maxime",
+  "name": "Öffentliches Repository mit KI-Offenlegung",
+  "rec": "Der Code liegt in einem öffentlichen Repository mit nachvollziehbarer Geschichte. Dazu gehört: offenlegen, dass und wie KI genutzt wurde, eine kurze Reflexion, und sagen, wie der Code geprüft wird.",
+  "why": "KI und proprietärer Code zusammen ergeben eine doppelte Blackbox. Offener Code ermöglicht ein Audit, garantiert aber keins, deshalb gehört dazu, wie geprüft wird.",
+  "bad": "git log\n  „final“  „final2“  „fix“\n# KI-Einsatz: nirgends erwähnt",
+  "good": "# AI_DISCLOSURE.md\n## Was mit KI entstand\n## Wie das Projekt geprüft wird\n## Reflexion\n# Commits: Co-Authored-By: <Werkzeug>",
+  "start": "Erzeuge unten eine AI_DISCLOSURE.md und lege sie ins Repository."
+ },
+ {
+  "id": "4", "level": "Maxime",
+  "name": "Freie Lizenzen",
+  "rec": "Code und Inhalte stehen unter einer freien Lizenz, zum Beispiel MIT, GPL, CC0, CC BY oder CC BY-SA.",
+  "why": "Ohne Lizenz darf niemand den Code weiterverwenden, auch wenn er öffentlich ist. „Nicht-kommerziell“ ist nicht frei.",
+  "bad": "Alle Rechte vorbehalten.\n# oder: CC BY-NC (nicht-kommerziell)",
+  "good": "LICENSE              MIT\nLICENSE-CONTENT.md   CC0 1.0",
+  "start": "Wähle auf choosealicense.com eine Lizenz und lege sie als LICENSE in den Hauptordner."
+ },
+ {
+  "id": "5", "level": "Maxime",
+  "name": "Keine Paywall, kein Datenhandel",
+  "rec": "Die Software ist frei nutzbar, ohne Bezahlschranke, und Nutzungsdaten werden nicht verkauft oder monetarisiert.",
+  "why": "Spenden, Förderung und bezahlte Maintainer-Arbeit sind willkommen, solange Software und Daten frei bleiben. Sag es öffentlich, dann kann man dich daran messen.",
+  "bad": "Kostenlos testen, danach 9,99 € im Monat.\nWir teilen Daten mit ausgewählten Partnern.",
+  "good": "## Kosten und Daten\nKostenlos und ohne Paywall.\nNutzungsdaten werden nicht verkauft,\nes gibt kein Tracking.",
+  "start": "Schreib zwei Sätze in deine README: dass die Software kostenlos ist, und was mit Nutzungsdaten passiert."
+ },
+ {
+  "id": "6", "level": "Plus",
+  "name": "Privacy First",
+  "rec": "Es ist erklärt, dass die Software nichts ins Netz sendet. Falls doch: was, wohin, wann, warum, und wie man es abschaltet.",
+  "why": "Was eine Software heimlich nach Hause schickt, ist die Blackbox, die am meisten schadet. Eine klare Erklärung macht es prüfbar.",
+  "bad": "Wir nehmen Datenschutz ernst.",
+  "good": "## Datenschutz\nDie App sendet nichts ins Netz.\nAusnahme: Update-Check bei github.com,\neinmal pro Woche, abschaltbar in den Einstellungen.",
+  "start": "Liste jede Verbindung nach außen auf, die deine Software aufbaut. Keine? Schreib genau das."
+ },
+ {
+  "id": "7", "level": "Exzellent",
+  "name": "ORCID",
+  "rec": "Die verantwortliche Person ist über ORCID identifizierbar, eine offene, dauerhafte Kennung für Menschen in der Forschung.",
+  "why": "Namen sind nicht eindeutig und ändern sich. Eine ORCID bleibt und verbindet das Projekt mit seiner verantwortlichen Person.",
+  "bad": "authors:\n  - name: Sam",
+  "good": "authors:\n  - family-names: Beispiel\n    given-names: Sam\n    orcid: https://orcid.org/0000-0002-1825-0097",
+  "start": "Registriere dich kostenlos auf orcid.org und trag die Kennung in CITATION.cff ein."
+ },
+ {
+  "id": "8", "level": "Exzellent",
+  "name": "Zenodo",
+  "rec": "Releases werden auf Zenodo mit DOI archiviert.",
+  "why": "Eine DOI macht das Projekt zitierbar und zeigt, ob es gepflegt wird. Auch wenn das Repository verschwindet, bleibt das Archiv.",
+  "bad": "Releases: keine\n# Zitieren: „siehe GitHub“",
+  "good": "# README\n[![DOI](zenodo.svg)](https://doi.org/10.5281/zenodo.1234567)\n# jedes Release automatisch archiviert",
+  "start": "Verbinde dein GitHub-Konto mit Zenodo, schalte das Repository ein und erstelle ein Release."
+ }
+]

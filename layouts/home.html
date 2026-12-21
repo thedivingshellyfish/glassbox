@@ -1,26 +1,36 @@
+{{- /* Glass Box :: home.html -- the start page, everything on one page: claim and example,
+  the three levels, the three sister projects, the eight criteria, the three tools
+  (prompt, badge, check), and the manifesto with sharing. Bands alternate plain and .alt. */ -}}
 {{ define "main" }}
-<div class="wrap">
-  <section class="hero pdf-skip" aria-labelledby="title">
-    <div class="hero-text">
-      <h1 id="title">{{ site.Title }}</h1>
-      <p class="tagline">{{ .Params.tagline }}</p>
-      <p class="lead">{{ .Params.lead }}</p>
-      {{- with .Params.actions }}
-      <p class="actions">
-        {{- range $i, $a := . }}
-        {{- with site.GetPage $a.page }}
-        <a class="btn{{ if $i }} ghost{{ end }}" href="{{ .RelPermalink }}">{{ $a.text }}</a>
-        {{- end }}
-        {{- end }}
-      </p>
-      {{- end }}
-      {{ partial "page-tools.html" . }}
-      {{- with .Params.note }}
-      <p class="draft">{{ . }}</p>
-      {{- end }}
+<section id="start" class="hero band" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="tagline">{{ partial "t" "hero.tagline" }}</p>
+    <h1 id="hero-title">{{ partial "t" "hero.title" }}</h1>
+    <p>{{ partial "t" "hero.p1" }}</p>
+    <p>{{ partial "t" "hero.p2" }}</p>
+    <div class="actions">
+      <a class="btn" href="#check">{{ partial "t" "hero.cta1" }}</a>
+      <a class="btn ghost" href="#criteria">{{ partial "t" "hero.cta2" }}</a>
     </div>
-    {{ partial "logo.html" (dict "class" "float") }}
-  </section>
-  {{ .Content }}
-</div>
+    <p class="draft">{{ partial "t" "hero.note" }}</p>
+  </div>
+  {{ partial "demo.html" . }}
+</section>
+{{ partial "steps.html" . }}
+{{ partial "pillars.html" . }}
+<section id="criteria" class="band alt" aria-labelledby="crit-title">
+  <h2 id="crit-title">{{ partial "t" "crit.title" }}</h2>
+  <p class="lead">{{ partial "t" "crit.lead" }}</p>
+  {{ partial "criteria.html" . }}
+</section>
+{{ partial "tools/prompt.html" . }}
+{{ partial "tools/badge.html" . }}
+{{ partial "tools/check.html" . }}
+{{ partial "more.html" . }}
+{{ end }}
+{{ define "scripts" }}
+{{- partial "publish-data.html" . }}
+{{- range slice "demo" "criteria" "tools" }}
+<script type="module" src="{{ printf "js/%s.js" . | relURL }}"></script>
+{{- end }}
 {{ end }}

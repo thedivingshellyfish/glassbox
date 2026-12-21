@@ -22,7 +22,9 @@ Commits that were written with AI assistance carry a `Co-Authored-By:` trailer n
 - Manual review of every change before it is published.
 - Colour contrast checked against WCAG 2.2 level AA, in light and dark mode.
 - Keyboard navigation and screen sizes from 320 px phones to desktop tested.
-- Few moving parts: Hugo turns Markdown into plain HTML, no JavaScript frameworks, no external resources.
+- Automated tests (`node --test tests/*.test.mjs`, on every push) for the self-check levels and the automatic check in the browser, which follows the same rules as `tools/glassbox-check.sh`.
+- Accessibility checked with axe-core (WCAG 2.0 A and AA) in English and German, light and dark mode.
+- Few moving parts: Hugo turns Markdown into plain HTML, small JavaScript modules without frameworks, no external resources.
 
 ## Reflection
 

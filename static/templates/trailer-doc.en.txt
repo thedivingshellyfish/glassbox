@@ -1,0 +1,2 @@
+
+Commits made with AI carry a "Co-Authored-By:" line naming the tool.
